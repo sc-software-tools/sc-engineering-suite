@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SC Quality | SC Engineering Suite</title>
+<meta name="description" content="SC Quality is test management inside Jira. Test in the story, record runs and evidence, and get test completion reports worked out from recorded results. In development.">
+<link rel="canonical" href="https://sc-software-tools.github.io/sc-engineering-suite/sc-quality/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b1f3a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SC Engineering Suite">
+<meta property="og:title" content="SC Quality">
+<meta property="og:description" content="SC Quality is test management inside Jira. Test in the story, record runs and evidence, and get test completion reports worked out from recorded results. In development.">
+<meta property="og:url" content="https://sc-software-tools.github.io/sc-engineering-suite/sc-quality/">
+<meta property="og:image" content="https://sc-software-tools.github.io/sc-engineering-suite/assets/img/sc-quality/icon-512.png">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../index.html"><img src="../favicon.svg" alt="" width="32" height="32"><span><span class="brand-name">SC Engineering Suite</span><span class="brand-by">by SC Software</span></span></a>
+<nav class="primary-nav" aria-label="Main"><ul><li><a href="../index.html">Products</a></li><li><a href="../sc-quality/index.html" aria-current="page">SC Quality</a></li><li><a href="../roadmap/index.html">Roadmap</a></li><li><a href="../security/index.html">Security</a></li><li><a href="../accessibility/index.html">Accessibility</a></li></ul></nav>
+</div>
+</header>
+<div class="wrap page has-side">
+<nav class="side-nav" aria-label="SC Quality documentation"><p class="side-nav-title">SC Quality</p><ul><li><a href="../sc-quality/index.html" aria-current="page">Overview</a></li><li><a href="../sc-quality/user-guide/index.html">User guide</a></li><li><a href="../sc-quality/admin-guide/index.html">Administrator guide</a></li><li><a href="../sc-quality/installation/index.html">Installation</a></li><li><a href="../sc-quality/security/index.html">Security and data</a></li><li><a href="../sc-quality/privacy/index.html">Privacy policy</a></li><li><a href="../sc-quality/changelog/index.html">Changelog</a></li><li><a href="../sc-quality/support/index.html">Support</a></li></ul></nav>
+<main id="main" tabindex="-1">
+<article class="prose">
+<p class="page-status"><span class="badge badge-dev">In development</span></p>
+<h1>SC Quality</h1>
+<p class="lead">Test management and quality engineering inside Jira. You test in the story, and the reports work themselves out from what you record.</p>
+<div class="callout callout-note"><p class="callout-title">Not yet available</p><p>SC Quality is in development and coming to the Atlassian Marketplace. This documentation describes the app as it is built and tested today. Features may change before it is listed.</p></div>
+<h2 id="what-it-does">What it does</h2>
+<p>SC Quality appears in two places in Jira: a testing panel on every story, and a full app on each project's SC Quality tab. It needs no new issue types, fields or project configuration.</p>
+<ul><li><strong>Test in the story.</strong> Acceptance criteria are read from the story description and shown with their coverage. Write tests with steps, run them step by step from the keyboard, and attach screenshots, logs and videos as evidence. Evidence is saved as Jira attachments on the story.</li><li><strong>Reports nobody types.</strong> A test completion report answers &quot;is this done?&quot; for a ticket, a group of tickets, an epic, an initiative, a sprint, a release, a project, a JQL query or a saved filter. It has one overall status (Complete, Complete with concessions, In progress, Not met or Unknown) with every reason listed.</li><li><strong>A living test library.</strong> Every test keeps its versions with a word-by-word diff. Results stay attached to the version they proved, so a pass on an older version shows as stale, never as current proof. Health flags show duplicates, tests never run, changed tests, unlinked tests and flaky tests.</li><li><strong>Failures that stay honest.</strong> A failed test opens a failure record that stays open until a retest passes on a build that contains the fix. Raise a real Jira bug from a failed run, with steps, results and evidence filled in. Quarantine and concessions are recorded and never turn a failure into a pass.</li><li><strong>Automation results arrive on their own.</strong> Results from Playwright, JUnit XML, .NET TRX, pytest JSON reports, Cucumber JSON and Cypress mochawesome appear in the library with readable steps and history. Issue keys in test names or tags link results to stories.</li><li><strong>Release decisions.</strong> Turn any report into a Go, Go with conditions or No go recommendation against your release policy. An approver records the decision, which is sealed so that later changes made outside SC Quality are detected.</li><li><strong>Share it where people look.</strong> Export reports as HTML or CSV, publish them to Confluence, or add the test completion gadget to a Jira dashboard.</li><li><strong>Exploratory testing without clutter.</strong> Record exploratory sessions against a story. Promote a session to the library only when it is worth repeating.</li><li><strong>Bring your tests in, take everything out.</strong> Import test cases from Excel, Word or CSV with a preview and a dry run. Administrators can export the whole installation in one documented format.</li></ul>
+<h2 id="screenshots">Screenshots</h2>
+<p>These screenshots come from a development build running with fictional data. The interface may change before release.</p>
+<div class="shots">
+<figure><img src="../assets/img/sc-quality/light-02-story-panel.png" alt="A story with the SC Quality testing panel: overall status Complete with approved concessions, three acceptance criteria with their coverage, and two tests with their latest results." width="1440" height="900" loading="lazy"><figcaption>Testing on the story: acceptance criteria coverage, tests and the story's own status.</figcaption></figure>
+<figure><img src="../assets/img/sc-quality/light-05-tcr-executive-initiative.png" alt="An executive test completion report for an initiative showing the status Not met, the four reasons in order, and key numbers such as work items, distinct tests, pass rate and open defects." width="1440" height="900" loading="lazy"><figcaption>A test completion report for an initiative, with every reason it is not yet complete.</figcaption></figure>
+<figure><img src="../assets/img/sc-quality/light-01-home-matrix.png" alt="The Home page listing every story in a sprint with its testing state, acceptance criteria coverage, result counts, defects and next action." width="1440" height="900" loading="lazy"><figcaption>Home: every story in scope with its results, coverage, defects and the next thing to do.</figcaption></figure>
+<figure><img src="../assets/img/sc-quality/dark-08-library-version-diff.png" alt="The test library in the dark theme, with a test open on its Versions tab comparing version 1 and version 2 and highlighting the changed step." width="1440" height="900" loading="lazy"><figcaption>The library in the dark theme, comparing two versions of a test.</figcaption></figure>
+</div>
+<h2 id="built-for-atlassian">Built for Atlassian</h2>
+<ul><li>Runs on Atlassian Forge. Screens, logic and storage run on Atlassian's platform, and the app makes no calls outside Atlassian.</li><li>Permissions follow Jira. People see the projects they can browse, and their role comes from their Jira permissions.</li><li>Evidence is stored as Jira attachments, under your site's own permissions and retention.</li><li>Reports, revisions and release decisions are tamper-evident: SC Quality never edits them, and a change made outside the app shows as a failed seal check.</li></ul>
+<p>Read <a href="../sc-quality/security/index.html">Security and data handling</a> for the detail.</p>
+<h2 id="documentation">Documentation</h2>
+<ul><li><a href="../sc-quality/user-guide/index.html">User guide</a>: for testers, test leads, approvers and delivery managers.</li><li><a href="../sc-quality/admin-guide/index.html">Administrator guide</a>: for Jira administrators and the engineers who connect CI.</li><li><a href="../sc-quality/installation/index.html">Installation</a>: what installing will involve once the app is listed.</li><li><a href="../sc-quality/privacy/index.html">Privacy policy</a> (draft) and <a href="../sc-quality/changelog/index.html">changelog</a>.</li><li><a href="../sc-quality/support/index.html">Support</a>: how to get help and report a security issue.</li></ul>
+<p class="page-updated">Last updated 5 December 2026</p>
+</article>
+</main>
+
+</div>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<p>&copy; 2026 SC Software. Documentation only: this site sells nothing and runs no code from other parties.</p>
+<nav aria-label="Footer"><ul>
+<li><a href="../security/index.html">Security</a></li>
+<li><a href="../accessibility/index.html">Accessibility</a></li>
+<li><a href="../sc-quality/privacy/index.html">SC Quality privacy policy</a></li>
+<li><a href="../roadmap/index.html">Roadmap</a></li>
+</ul></nav>
+<p class="footer-note">SC Software is an independent developer and is not affiliated with or endorsed by Atlassian. Atlassian, Jira and Confluence are trademarks of Atlassian. This site sets no cookies and uses no analytics.</p>
+</div>
+</footer>
+</body>
+</html>

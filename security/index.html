@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security overview | SC Engineering Suite</title>
+<meta name="description" content="Security principles across the SC Engineering Suite: built on Atlassian Forge, data kept in Atlassian, permissions that follow Jira, honest records, and how to report a security issue.">
+<link rel="canonical" href="https://sc-software-tools.github.io/sc-engineering-suite/security/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b1f3a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SC Engineering Suite">
+<meta property="og:title" content="Security overview">
+<meta property="og:description" content="Security principles across the SC Engineering Suite: built on Atlassian Forge, data kept in Atlassian, permissions that follow Jira, honest records, and how to report a security issue.">
+<meta property="og:url" content="https://sc-software-tools.github.io/sc-engineering-suite/security/">
+<meta property="og:image" content="https://sc-software-tools.github.io/sc-engineering-suite/assets/img/og-default.png">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../index.html"><img src="../favicon.svg" alt="" width="32" height="32"><span><span class="brand-name">SC Engineering Suite</span><span class="brand-by">by SC Software</span></span></a>
+<nav class="primary-nav" aria-label="Main"><ul><li><a href="../index.html">Products</a></li><li><a href="../sc-quality/index.html">SC Quality</a></li><li><a href="../roadmap/index.html">Roadmap</a></li><li><a href="../security/index.html" aria-current="page">Security</a></li><li><a href="../accessibility/index.html">Accessibility</a></li></ul></nav>
+</div>
+</header>
+<div class="wrap page has-toc">
+
+<main id="main" tabindex="-1">
+<article class="prose">
+
+<h1>Security overview</h1>
+<p class="lead">How SC Software approaches security across the SC Engineering Suite, and how to report a problem.</p>
+<div class="callout callout-note"><p class="callout-title">No certification claims</p><p>SC Software holds no security certification, and none of the apps has been externally audited. This page describes design principles and, for SC Quality, controls that are built and tested today. It does not claim compliance with any standard.</p></div>
+<h2 id="principles">Principles</h2>
+<p>These principles are built into SC Quality today. SC Flow, SC ReleaseReady and SC AuditPack are in development and are being designed to the same principles.</p>
+<ul><li><strong>Runs on Atlassian.</strong> The apps are Atlassian Forge apps. Screens, logic and storage run on Atlassian's platform. SC Software runs no servers that hold your data.</li><li><strong>Data stays in Atlassian.</strong> App data is kept in Atlassian's Forge storage for your site, and files are kept as Jira attachments. The apps make no calls outside Atlassian.</li><li><strong>Permissions follow Jira.</strong> People see what Jira lets them see. Reads and writes to Jira and Confluence are made as the signed-in user, and every request is checked on the server.</li><li><strong>Least data.</strong> The apps store what their features need. SC Quality stores Atlassian account IDs and display names, never email addresses.</li><li><strong>Honest, tamper-evident records.</strong> Recorded results and decisions are not edited after the fact; corrections are new records. Where records are sealed, a change made outside the app is detected. Sealed records are tamper-evident, not tamper-proof.</li><li><strong>No tracking.</strong> No analytics, advertising or third-party processors in the apps, and none on this website.</li></ul>
+<h2 id="sc-quality">SC Quality</h2>
+<p>SC Quality is the first app in the suite. Its controls are described in detail on <a href="../sc-quality/security/index.html">SC Quality security and data handling</a>, including a known limitation that is planned to be closed before listing.</p>
+<h2 id="this-website">This website</h2>
+<p>This site is static documentation hosted on GitHub Pages. It has no sign-in, no forms, no cookies, no analytics and no third-party scripts or fonts. It contains documentation only, and no source code for the apps.</p>
+<h2 id="reporting-a-security-issue">Reporting a security issue</h2>
+<p>If you believe you have found a security vulnerability in an SC Engineering Suite app or on this site, please report it privately.</p>
+<ul><li><strong>How:</strong> use GitHub's private vulnerability reporting for this documentation repository: open the repository on GitHub, choose <strong>Security</strong>, then <strong>Report a vulnerability</strong>. Only SC Software can read the report.</li><li><strong>Please include:</strong> what you found, the steps to reproduce it, and the impact you think it has. Do not include other people's personal data.</li><li><strong>Please do not</strong> open public issues or discussions about a vulnerability, access data that is not yours, or disrupt anyone's service.</li></ul>
+<p>A dedicated security contact will also be listed with each app's Atlassian Marketplace listing. We will acknowledge reports and keep you informed while we investigate.</p>
+
+</article>
+</main>
+<nav class="toc" aria-labelledby="toc-title"><p id="toc-title" class="toc-title">On this page</p><ol><li><a href="#principles">Principles</a></li><li><a href="#sc-quality">SC Quality</a></li><li><a href="#this-website">This website</a></li><li><a href="#reporting-a-security-issue">Reporting a security issue</a></li></ol></nav>
+</div>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<p>&copy; 2026 SC Software. Documentation only: this site sells nothing and runs no code from other parties.</p>
+<nav aria-label="Footer"><ul>
+<li><a href="../security/index.html">Security</a></li>
+<li><a href="../accessibility/index.html">Accessibility</a></li>
+<li><a href="../sc-quality/privacy/index.html">SC Quality privacy policy</a></li>
+<li><a href="../roadmap/index.html">Roadmap</a></li>
+</ul></nav>
+<p class="footer-note">SC Software is an independent developer and is not affiliated with or endorsed by Atlassian. Atlassian, Jira and Confluence are trademarks of Atlassian. This site sets no cookies and uses no analytics.</p>
+</div>
+</footer>
+</body>
+</html>

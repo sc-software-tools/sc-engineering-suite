@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SC Quality administrator guide | SC Engineering Suite</title>
+<meta name="description" content="For Jira administrators and CI engineers: how SC Quality is built, permissions and scopes, connecting CI, data handling, usage limits, accessibility and troubleshooting.">
+<link rel="canonical" href="https://sc-software-tools.github.io/sc-engineering-suite/sc-quality/admin-guide/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b1f3a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SC Engineering Suite">
+<meta property="og:title" content="SC Quality administrator guide">
+<meta property="og:description" content="For Jira administrators and CI engineers: how SC Quality is built, permissions and scopes, connecting CI, data handling, usage limits, accessibility and troubleshooting.">
+<meta property="og:url" content="https://sc-software-tools.github.io/sc-engineering-suite/sc-quality/admin-guide/">
+<meta property="og:image" content="https://sc-software-tools.github.io/sc-engineering-suite/assets/img/sc-quality/icon-512.png">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../../index.html"><img src="../../favicon.svg" alt="" width="32" height="32"><span><span class="brand-name">SC Engineering Suite</span><span class="brand-by">by SC Software</span></span></a>
+<nav class="primary-nav" aria-label="Main"><ul><li><a href="../../index.html">Products</a></li><li><a href="../../sc-quality/index.html" aria-current="true">SC Quality</a></li><li><a href="../../roadmap/index.html">Roadmap</a></li><li><a href="../../security/index.html">Security</a></li><li><a href="../../accessibility/index.html">Accessibility</a></li></ul></nav>
+</div>
+</header>
+<div class="wrap page has-side has-toc">
+<nav class="side-nav" aria-label="SC Quality documentation"><p class="side-nav-title">SC Quality</p><ul><li><a href="../../sc-quality/index.html">Overview</a></li><li><a href="../../sc-quality/user-guide/index.html">User guide</a></li><li><a href="../../sc-quality/admin-guide/index.html" aria-current="page">Administrator guide</a></li><li><a href="../../sc-quality/installation/index.html">Installation</a></li><li><a href="../../sc-quality/security/index.html">Security and data</a></li><li><a href="../../sc-quality/privacy/index.html">Privacy policy</a></li><li><a href="../../sc-quality/changelog/index.html">Changelog</a></li><li><a href="../../sc-quality/support/index.html">Support</a></li></ul></nav>
+<main id="main" tabindex="-1">
+<article class="prose">
+<p class="page-status"><span class="badge badge-dev">In development</span></p>
+<h1>SC Quality administrator guide</h1>
+<p class="lead">This guide is for Jira administrators and the engineers who connect CI. It covers how the app is built, permissions, automation setup, data handling, limits and troubleshooting. Day-to-day use is in the <a href="../../sc-quality/user-guide/index.html">user guide</a>.</p>
+<div class="callout callout-note"><p class="callout-title">In development</p><p>SC Quality is not yet available on the Atlassian Marketplace. This guide describes the app as it is built and tested today.</p></div>
+<h2 id="how-sc-quality-is-built">How SC Quality is built</h2>
+<p>SC Quality is an Atlassian Forge app: its screens, logic and storage all run on Atlassian's platform inside your site.</p>
+<figure><img src="../../assets/img/sc-quality/architecture.png" alt="Diagram. Everything runs inside your Jira Cloud site on the Atlassian platform, with no outside servers. Your CI pipeline sends results with an upload token to the site's upload address. The story panel and project page act as the signed-in user. Both feed the SC Quality engine, which handles reports, access control from Jira permissions, cost guards and audit. The engine uses Forge SQL (one database per site) and Jira data (issues, permissions, attachments), and scheduled jobs handle retention, privacy and history." width="1344" height="898" loading="lazy"><figcaption>Everything runs inside your Jira site on Atlassian.</figcaption></figure>
+<p>People use SC Quality through the story panel and the project page, which act as the signed-in user. CI posts results to the site's upload address with a token. The engine works out reports, enforces Jira permissions and usage limits, and records an audit trail. Data is kept in Forge SQL and, for evidence, as Jira attachments. Scheduled jobs handle retention, personal data reporting and status history.</p>
+<h2 id="permissions">Permissions</h2>
+<p>SC Quality installs like any Jira Cloud app and needs no new issue types, fields or project configuration. Installation steps are on the <a href="../../sc-quality/installation/index.html">installation page</a>.</p>
+<p><strong>Who can do what.</strong> Roles come from Jira permissions each time a user opens SC Quality:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table: Jira permission, SC Quality role"><table><thead><tr><th scope="col">Jira permission</th><th scope="col">SC Quality role</th></tr></thead><tbody><tr><th scope="row">Browse projects</th><td>Viewer: read everything in that project</td></tr><tr><th scope="row">Create or edit issues</th><td>Tester: write tests, record runs, add evidence</td></tr><tr><th scope="row">Administer projects, or Jira administrator</th><td>Admin for that project</td></tr><tr><th scope="row">Granted in Administration</th><td>Lead (quarantine) or approver (concessions, sign-off)</td></tr></tbody></table></div>
+<p>Installation-wide settings need admin in every project the person can see; in practice this means Jira site administrators. Losing Browse permission in Jira removes access to that project in SC Quality. A role granted in Administration can only raise someone who can already browse the project; it never grants access Jira refuses.</p>
+<p><strong>Permissions the app asks for (scopes):</strong></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table: Scope, Why"><table><thead><tr><th scope="col">Scope</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row"><code>read:jira-work</code></th><td>Read issues, projects, sprints, versions, permissions and attachments, as the signed-in user</td></tr><tr><th scope="row"><code>write:jira-work</code></th><td>Save evidence as attachments on the story, create defects and run optional automation rules, as the signed-in user</td></tr><tr><th scope="row"><code>read:jira-user</code></th><td>Show the signed-in user's display name (email is never stored)</td></tr><tr><th scope="row"><code>report:personal-data</code></th><td>Atlassian's weekly personal data report, so closed accounts are anonymised</td></tr><tr><th scope="row"><code>read:space:confluence</code></th><td>List the spaces a user can publish a report to, as that user</td></tr><tr><th scope="row"><code>read:page:confluence</code></th><td>Find the parent page and the version of a page SC Quality published, as the user</td></tr><tr><th scope="row"><code>write:page:confluence</code></th><td>Create or update the published report page, as the user</td></tr></tbody></table></div>
+<p>SC Quality reads and writes Jira as the person using it, so Jira's own permissions always apply. Scheduled jobs (daily maintenance, the weekly personal data report, status history for analytics) use the app's own read access only.</p>
+<h2 id="connecting-ci">Connecting CI</h2>
+<p>CI sends results to your site's own upload address with a per-repository token. Tests then appear in the library automatically.</p>
+<div class="callout callout-planned"><p class="callout-title">Client tools not yet published</p><p>The Playwright reporter and the <code>scq</code> command line are built and tested but are not yet on the public npm registry. They will be published before SC Quality is listed. The steps below describe how setup will work.</p></div>
+<p><strong>1. Create an upload token.</strong> A project admin opens <strong>Integrations</strong> in SC Quality, enters the repository exactly as CI reports it (for example <code>git:github.com/acme/web-shop</code>) and creates a token. Copy it immediately: it is shown once, and SC Quality keeps only a fingerprint (SHA-256 hash). Store it as the CI secret <code>SCQ_TOKEN</code>. The same card shows the site's <strong>upload address</strong>.</p>
+<p><strong>2. Add <code>sc-quality.json</code> to the repository root.</strong> It holds no credentials; the client refuses any key that looks like one.</p>
+<pre tabindex="0" data-lang="json"><code>{
+  &quot;projectKey&quot;: &quot;WEB&quot;,
+  &quot;serverUrl&quot;: &quot;&lt;upload address from the Integrations page&gt;&quot;,
+  &quot;repo&quot;: &quot;git:github.com/acme/web-shop&quot;,
+  &quot;trustedBranch&quot;: &quot;main&quot;
+}</code></pre>
+<p><strong>3. Hook into your existing test run.</strong></p>
+<ul><li><strong>Playwright:</strong> add <code>['@scq/reporter-playwright']</code> to <code>reporter</code> in <code>playwright.config.ts</code>. Each <code>test.step</code> becomes a readable step, <code>expect</code> calls become assertions, retries become attempts. Tag tests with Jira keys (<code>@WEB-101</code>) and mark the steps that prove a story with <code>[WEB-101]</code> in the step title.</li><li><strong>Anything that writes JUnit XML</strong> (Maven Surefire, pytest <code>--junitxml</code>, jest-junit): after the tests run <code>npx scq import junit &quot;reports/**/*.xml&quot;</code>. JUnit has no steps, so steps are recorded as not provided, never invented.</li><li><strong>Other formats:</strong> <code>npx scq import trx</code> (.NET), <code>pytest</code> (pytest-json-report), <code>cucumber</code> (Cucumber JSON, with real steps) and <code>mochawesome</code> (Cypress). Files are limited to 50 MB and parsed with protections against malicious input.</li><li><strong>GitHub Actions</strong> (excerpt):</li></ul>
+<pre tabindex="0" data-lang="yaml"><code>- name: Run Playwright tests
+  run: npx playwright test
+  env:
+    SCQ_TOKEN: ${{ secrets.SCQ_TOKEN }}
+- name: Send kept-back results
+  if: always()
+  run: npx scq publish
+  env:
+    SCQ_TOKEN: ${{ secrets.SCQ_TOKEN }}</code></pre>
+<p><strong>How uploads behave.</strong></p>
+<ul><li>A token can only upload for its own project and repository.</li><li>Every batch is written to a local spool before sending and removed only once accepted. If uploads are paused, rate limited or unreachable, <code>scq publish</code> sends them later. Re-sending the same batch never duplicates runs.</li><li>Only the trusted branch (set by a project admin) with a complete step list can change a test's official steps. Other branches record results against the current version.</li><li>Check a setup without storing anything with <code>npx scq dry-run</code>.</li></ul>
+<h2 id="read-only-access-for-scripts-and-ai-assistants">Read-only access for scripts and AI assistants</h2>
+<div class="callout callout-planned"><p class="callout-title">Planned, not yet available</p><p>A read-only mode of the <code>scq</code> command line, and a matching server for AI assistants using the Model Context Protocol, are built and tested against a development build. Reading from a Jira installation is not available: the site's upload address only accepts CI uploads and always gives a fixed reply, so it cannot return data. Remote reading needs its own per-user sign-in design first.</p></div>
+<p>When available, the reads will be: a report for a scope, open failures, a test search, a story and a release recommendation, as text or JSON. Everything is read-only, acts as one configured user with that user's permissions, and reads its token only from an environment variable, never from a configuration file.</p>
+<h2 id="data-security-and-privacy">Data, security and privacy</h2>
+<p>All SC Quality data stays on Atlassian's platform, in storage dedicated to your site. The full detail is on <a href="../../sc-quality/security/index.html">Security and data handling</a>; a summary follows.</p>
+<p><strong>Where data lives.</strong></p>
+<ul><li>Test definitions, runs, failures, concessions, reports and settings are stored in Forge SQL, one database per installation, covered by Atlassian's data residency.</li><li>Evidence files (screenshots, logs, videos) are saved as Jira attachments on the story, under your site's own permissions and retention.</li><li>The app makes no calls outside Atlassian and is eligible for Atlassian's <strong>Runs on Atlassian</strong> programme.</li></ul>
+<p><strong>Personal data.</strong> SC Quality stores Jira account IDs and display names only. Email addresses are never stored. A weekly job reports these IDs to Atlassian's personal data API; accounts that have been closed are anonymised to &quot;Former user&quot;.</p>
+<p><strong>Access control.</strong> Every read and write is checked on the server, not just hidden in the screen. Items in projects you cannot see return &quot;not found&quot;, so their existence is not revealed. Reports with hidden items are labelled partial and cannot be saved or signed off.</p>
+<p><strong>Integrity.</strong> SC Quality never edits or deletes saved report revisions, recorded run outcomes, policy versions or release decisions: corrections are new records. Revisions and decisions carry a SHA-256 seal, so a change made outside SC Quality is detected and shown as a failed seal check. This is tamper-evident, not tamper-proof. Every significant action is written to an audit log.</p>
+<p><strong>Retention.</strong> A daily job trims detailed step results after the retention period shown in <strong>Administration, Retention</strong>. Outcomes, latest runs, failure records, evidence records and saved revisions are always kept. Uninstalling follows Atlassian's data lifecycle for Forge storage.</p>
+<h2 id="usage-limits">Usage limits</h2>
+<p>SC Quality applies volume limits per site, for example automation results and manual runs per month, evidence size per file, result uploads per hour, and report calculations per minute. Every installation has the complete product; limits only control volume.</p>
+<ul><li>When a limit is reached, SC Quality refuses the new request with a plain message and keeps everything already stored. Nothing is deleted to make room. CI clients keep refused batches and retry later.</li><li>Administrators see usage against the limits in <strong>Administration, Usage and limits</strong>, can pause automation uploads at any time, and can tighten (but not raise) any limit.</li><li>If a site's licence lapses, SC Quality stays readable but stops accepting new changes until it is renewed. Nothing is deleted.</li></ul>
+<h2 id="accessibility">Accessibility</h2>
+<p>Every main screen is checked automatically with axe against WCAG 2.0, 2.1 and 2.2 level A and AA rules, in light and dark themes, with keyboard and reduced-motion checks. Automated checks find only part of what matters. A screen-reader review and checks of the OLED theme, compact density and phone widths are still to do. See the <a href="../../accessibility/index.html">accessibility statement</a>.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table: Symptom, Likely cause and fix"><table><thead><tr><th scope="col">Symptom</th><th scope="col">Likely cause and fix</th></tr></thead><tbody><tr><th scope="row">&quot;SC Quality is setting up storage for this site&quot;</th><td>First use after install or upgrade. Wait about a minute; the page retries on its own</td></tr><tr><th scope="row">Panel missing on an issue</th><td>Add it once from the issue's apps menu; Jira then keeps it</td></tr><tr><th scope="row">A user sees no projects or a read-only view</th><td>Their Jira permissions: they need Browse projects to see a project and Create or Edit issues to test</td></tr><tr><th scope="row">Administration is not shown</th><td>Only people who are admins of every project they can see (Jira site admins) get it</td></tr><tr><th scope="row">CI upload returns 401</th><td>Missing, mistyped or revoked token. Check the <code>SCQ_TOKEN</code> secret, or create a new token</td></tr><tr><th scope="row">CI upload returns 403</th><td>The token belongs to a different project or repository than the batch. Check <code>projectKey</code> and <code>repo</code> in <code>sc-quality.json</code></td></tr><tr><th scope="row">Publish to Confluence is refused</th><td>SC Quality is not installed in Confluence on this site, or you cannot add pages in that space</td></tr><tr><th scope="row">Record fix is refused</th><td>The Jira bug is not done yet. Fixes are recorded only once Jira shows the bug as done</td></tr><tr><th scope="row">A JQL report says more than 200 issues matched</th><td>A report includes at most 200 issues. Narrow the query, or use an epic, sprint or release scope</td></tr><tr><th scope="row">CI upload returns 429 or 503</th><td>Upload limit reached, or uploads paused by an admin. Results stay in the spool; <code>npx scq publish</code> sends them later</td></tr><tr><th scope="row">An automated test's steps did not change</th><td>The run was not on the trusted branch, or the step list was incomplete (for example the test was skipped)</td></tr><tr><th scope="row">A fixed defect still shows retest pending</th><td>The test must pass on the fix build or a later one; record the fix build on the defect</td></tr><tr><th scope="row">A report says Unknown</th><td>Part of the scope is hidden from you, or there is nothing to judge yet</td></tr><tr><th scope="row">Import refused a file</th><td>Check the size (300 KB in Jira), the format (.xlsx, .docx, .csv) and the errors listed by row in the preview</td></tr></tbody></table></div>
+<p class="page-updated">Last updated 5 December 2026</p>
+</article>
+</main>
+<nav class="toc" aria-labelledby="toc-title"><p id="toc-title" class="toc-title">On this page</p><ol><li><a href="#how-sc-quality-is-built">How SC Quality is built</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#connecting-ci">Connecting CI</a></li><li><a href="#read-only-access-for-scripts-and-ai-assistants">Read-only access for scripts and AI assistants</a></li><li><a href="#data-security-and-privacy">Data, security and privacy</a></li><li><a href="#usage-limits">Usage limits</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ol></nav>
+</div>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<p>&copy; 2026 SC Software. Documentation only: this site sells nothing and runs no code from other parties.</p>
+<nav aria-label="Footer"><ul>
+<li><a href="../../security/index.html">Security</a></li>
+<li><a href="../../accessibility/index.html">Accessibility</a></li>
+<li><a href="../../sc-quality/privacy/index.html">SC Quality privacy policy</a></li>
+<li><a href="../../roadmap/index.html">Roadmap</a></li>
+</ul></nav>
+<p class="footer-note">SC Software is an independent developer and is not affiliated with or endorsed by Atlassian. Atlassian, Jira and Confluence are trademarks of Atlassian. This site sets no cookies and uses no analytics.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installing SC Quality | SC Engineering Suite</title>
+<meta name="description" content="What installing SC Quality in Jira Cloud will involve once it is listed on the Atlassian Marketplace: requirements, consent to permissions, first use, the optional Confluence install and uninstalling.">
+<link rel="canonical" href="https://sc-software-tools.github.io/sc-engineering-suite/sc-quality/installation/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b1f3a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SC Engineering Suite">
+<meta property="og:title" content="Installing SC Quality">
+<meta property="og:description" content="What installing SC Quality in Jira Cloud will involve once it is listed on the Atlassian Marketplace: requirements, consent to permissions, first use, the optional Confluence install and uninstalling.">
+<meta property="og:url" content="https://sc-software-tools.github.io/sc-engineering-suite/sc-quality/installation/">
+<meta property="og:image" content="https://sc-software-tools.github.io/sc-engineering-suite/assets/img/sc-quality/icon-512.png">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../../index.html"><img src="../../favicon.svg" alt="" width="32" height="32"><span><span class="brand-name">SC Engineering Suite</span><span class="brand-by">by SC Software</span></span></a>
+<nav class="primary-nav" aria-label="Main"><ul><li><a href="../../index.html">Products</a></li><li><a href="../../sc-quality/index.html" aria-current="true">SC Quality</a></li><li><a href="../../roadmap/index.html">Roadmap</a></li><li><a href="../../security/index.html">Security</a></li><li><a href="../../accessibility/index.html">Accessibility</a></li></ul></nav>
+</div>
+</header>
+<div class="wrap page has-side">
+<nav class="side-nav" aria-label="SC Quality documentation"><p class="side-nav-title">SC Quality</p><ul><li><a href="../../sc-quality/index.html">Overview</a></li><li><a href="../../sc-quality/user-guide/index.html">User guide</a></li><li><a href="../../sc-quality/admin-guide/index.html">Administrator guide</a></li><li><a href="../../sc-quality/installation/index.html" aria-current="page">Installation</a></li><li><a href="../../sc-quality/security/index.html">Security and data</a></li><li><a href="../../sc-quality/privacy/index.html">Privacy policy</a></li><li><a href="../../sc-quality/changelog/index.html">Changelog</a></li><li><a href="../../sc-quality/support/index.html">Support</a></li></ul></nav>
+<main id="main" tabindex="-1">
+<article class="prose">
+<p class="page-status"><span class="badge badge-dev">In development</span></p>
+<h1>Installing SC Quality</h1>
+<div class="callout callout-note"><p class="callout-title">Not yet available</p><p>SC Quality is coming to the Atlassian Marketplace and cannot be installed yet. This page describes how installation will work once it is listed, based on how the app installs today.</p></div>
+<h2 id="requirements">Requirements</h2>
+<ul><li><strong>Jira Cloud.</strong> SC Quality is an Atlassian Forge app for Jira Cloud. It does not run on Jira Data Center or Server.</li><li><strong>A Jira site administrator</strong> to install it and consent to its permissions.</li><li><strong>Confluence Cloud on the same site</strong> (optional), only if you want to publish reports to Confluence.</li><li><strong>No project changes.</strong> SC Quality needs no new issue types, fields, screens or workflow changes.</li></ul>
+<h2 id="install">Install</h2>
+<ol><li>As a site administrator, install SC Quality from its Atlassian Marketplace listing, once it is live.</li><li>Review and accept the permissions it asks for. Each one is explained in the <a href="../../sc-quality/admin-guide/index.html#permissions">administrator guide</a>. SC Quality acts as the signed-in user, so Jira's own permissions always apply.</li><li>Open any project's <strong>SC Quality</strong> tab once. The first use sets up storage for the site; this takes about a minute and the page retries on its own.</li><li>Open a story and add the <strong>SC Quality</strong> panel from the issue's apps menu. Jira keeps the panel on that issue from then on.</li><li>As a site administrator, open <strong>Settings, Administration</strong> to review the report policy, environments, and lead and approver roles.</li></ol>
+<h2 id="optional-steps">Optional steps</h2>
+<ul><li><strong>Publishing to Confluence.</strong> To let people publish reports to Confluence, install SC Quality in Confluence on the same site as well. Atlassian lists it as a separate install. Without it everything else works, and the publish dialog explains what is missing.</li><li><strong>Dashboards.</strong> Add the <strong>SC Quality test completion</strong> gadget to any Jira dashboard.</li><li><strong>CI results.</strong> Create an upload token on the <strong>Integrations</strong> page and follow <a href="../../sc-quality/admin-guide/index.html#connecting-ci">Connecting CI</a>. The client tools are not yet published.</li><li><strong>Existing tests.</strong> Import test cases from Excel, Word or CSV on the <strong>Import and export</strong> page.</li></ul>
+<h2 id="upgrades">Upgrades</h2>
+<p>Atlassian delivers updates to Forge apps. When an update needs new permissions, a site administrator is asked to consent before it applies. After an upgrade that changes storage, the first person to open SC Quality may see the setting-up message for about a minute.</p>
+<h2 id="uninstalling">Uninstalling</h2>
+<ol><li>Optionally, export your data first: an administrator can export the whole installation from <strong>Import and export</strong> in the documented <code>scq.export/1</code> format, or export tests as CSV.</li><li>Uninstall SC Quality from <strong>Apps, Manage apps</strong> in Jira, and from Confluence if you installed it there.</li></ol>
+<p>SC Quality's stored data is held in Atlassian's Forge storage for your site and is removed under <a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/" rel="noopener">Atlassian's data lifecycle for Forge hosted storage</a>. SC Software holds no copy. Evidence files are ordinary Jira attachments on your stories, so they stay in Jira until someone deletes them there. Bugs created from SC Quality are ordinary Jira issues and also stay.</p>
+<p class="page-updated">Last updated 5 December 2026</p>
+</article>
+</main>
+
+</div>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<p>&copy; 2026 SC Software. Documentation only: this site sells nothing and runs no code from other parties.</p>
+<nav aria-label="Footer"><ul>
+<li><a href="../../security/index.html">Security</a></li>
+<li><a href="../../accessibility/index.html">Accessibility</a></li>
+<li><a href="../../sc-quality/privacy/index.html">SC Quality privacy policy</a></li>
+<li><a href="../../roadmap/index.html">Roadmap</a></li>
+</ul></nav>
+<p class="footer-note">SC Software is an independent developer and is not affiliated with or endorsed by Atlassian. Atlassian, Jira and Confluence are trademarks of Atlassian. This site sets no cookies and uses no analytics.</p>
+</div>
+</footer>
+</body>
+</html>

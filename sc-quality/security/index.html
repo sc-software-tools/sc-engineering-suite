@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SC Quality security and data handling | SC Engineering Suite</title>
+<meta name="description" content="Where SC Quality keeps data, how access follows Jira permissions, evidence as Jira attachments, tamper-evident records, uploads, logging, personal data and retention.">
+<link rel="canonical" href="https://sc-software-tools.github.io/sc-engineering-suite/sc-quality/security/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b1f3a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SC Engineering Suite">
+<meta property="og:title" content="SC Quality security and data handling">
+<meta property="og:description" content="Where SC Quality keeps data, how access follows Jira permissions, evidence as Jira attachments, tamper-evident records, uploads, logging, personal data and retention.">
+<meta property="og:url" content="https://sc-software-tools.github.io/sc-engineering-suite/sc-quality/security/">
+<meta property="og:image" content="https://sc-software-tools.github.io/sc-engineering-suite/assets/img/sc-quality/icon-512.png">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../../index.html"><img src="../../favicon.svg" alt="" width="32" height="32"><span><span class="brand-name">SC Engineering Suite</span><span class="brand-by">by SC Software</span></span></a>
+<nav class="primary-nav" aria-label="Main"><ul><li><a href="../../index.html">Products</a></li><li><a href="../../sc-quality/index.html" aria-current="true">SC Quality</a></li><li><a href="../../roadmap/index.html">Roadmap</a></li><li><a href="../../security/index.html">Security</a></li><li><a href="../../accessibility/index.html">Accessibility</a></li></ul></nav>
+</div>
+</header>
+<div class="wrap page has-side has-toc">
+<nav class="side-nav" aria-label="SC Quality documentation"><p class="side-nav-title">SC Quality</p><ul><li><a href="../../sc-quality/index.html">Overview</a></li><li><a href="../../sc-quality/user-guide/index.html">User guide</a></li><li><a href="../../sc-quality/admin-guide/index.html">Administrator guide</a></li><li><a href="../../sc-quality/installation/index.html">Installation</a></li><li><a href="../../sc-quality/security/index.html" aria-current="page">Security and data</a></li><li><a href="../../sc-quality/privacy/index.html">Privacy policy</a></li><li><a href="../../sc-quality/changelog/index.html">Changelog</a></li><li><a href="../../sc-quality/support/index.html">Support</a></li></ul></nav>
+<main id="main" tabindex="-1">
+<article class="prose">
+<p class="page-status"><span class="badge badge-dev">In development</span></p>
+<h1>Security and data handling</h1>
+<p class="lead">SC Quality runs on Atlassian, keeps its data in Atlassian, and lets Jira decide who sees what. This page describes the controls as they are built and tested today.</p>
+<div class="callout callout-note"><p class="callout-title">No certification claims</p><p>SC Quality is in development. It holds no security certification, and SC Software holds none. Nothing on this page claims compliance with any standard. It describes what the app does.</p></div>
+<h2 id="runs-on-atlassian">Runs on Atlassian</h2>
+<ul><li>SC Quality is an Atlassian Forge app. Its screens, logic and storage run on Atlassian's platform.</li><li>The app declares no external network access and no remote servers. It makes no calls outside Atlassian. The only network calls are to your own Jira and Confluence.</li><li>Atlassian's tooling reports the app as eligible for the <strong>Runs on Atlassian</strong> programme. This is an eligibility check by Atlassian's tooling, not a certification.</li><li>SC Software runs no servers for the app and has no access to your site's data.</li></ul>
+<h2 id="where-data-lives">Where data lives</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table: Data, Where"><table><thead><tr><th scope="col">Data</th><th scope="col">Where</th></tr></thead><tbody><tr><th scope="row">Tests, steps, versions, acceptance criteria, runs, step results, failures, concessions, report revisions, release decisions, audit log, settings, usage counters</th><td>Forge SQL, one database per installation</td></tr><tr><th scope="row">A working copy of Jira information the user can already see (issue keys, summaries, types, statuses, sprints, releases, links)</th><td>Forge SQL, refreshed from Jira as the signed-in user</td></tr><tr><th scope="row">Atlassian account IDs and display names</th><td>Forge SQL. Email addresses are never requested or stored</td></tr><tr><th scope="row">Each user's role per project, worked out from Jira permissions</th><td>Forge SQL, re-checked from Jira</td></tr><tr><th scope="row">Evidence files (screenshots, logs, videos)</th><td>Jira attachments on the story, created as the signed-in user. SC Quality keeps only the file name, type, size, checksum and attachment reference</td></tr><tr><th scope="row">Display preferences (theme, density, favourites)</th><td>Forge SQL, per user</td></tr></tbody></table></div>
+<p>Forge SQL storage follows your site's data residency setting, as Atlassian provides it for Forge hosted storage.</p>
+<h2 id="permissions-follow-jira">Permissions follow Jira</h2>
+<ul><li><strong>Identity comes from Atlassian.</strong> The signed-in user is taken from the Forge context, never from anything the browser sends. Anonymous and unlicensed callers are refused.</li><li><strong>Roles come from Jira.</strong> Browse projects gives viewer, create or edit issues gives tester, and administer projects or Jira administrator gives admin. An SC Quality administrator can raise someone who can already browse a project to lead or approver; nothing in SC Quality can grant access that Jira refuses.</li><li><strong>Every call is checked on the server.</strong> Hiding a button is never the only control. Every read and write checks the user's role for that project.</li><li><strong>Hidden means not found.</strong> Items in projects you cannot see answer &quot;not found&quot;, the same as items that do not exist, so their existence is not revealed.</li><li><strong>Shared tests are reduced.</strong> A test owned by one project and linked to a story in another shows only the steps that prove your story. The other project's steps, notes and details stay hidden.</li><li><strong>Partial reports are labelled.</strong> Items you cannot see are counted, never listed. A report with hidden items has the status Unknown and cannot be saved, signed off or published.</li><li><strong>Separation of duties.</strong> Concessions need an approver on every project in scope, and nobody can approve their own request.</li><li><strong>Jira writes are made as you.</strong> Defects, attachments, comments and Confluence pages are created as the signed-in user, so Jira and Confluence apply their own permissions on top of SC Quality's.</li></ul>
+<div class="callout callout-warn"><p class="callout-title">Known limitation</p><p>Jira issue security levels are not yet applied to project-wide reports and navigation. A person who can browse a project could see the summary and testing state of an issue in that project that sits under an issue security level they are not in. The story panel and JQL or saved-filter reports do respect issue security, because Jira runs those reads as the user. This is planned to be closed before SC Quality is listed.</p></div>
+<h2 id="evidence">Evidence</h2>
+<ul><li>Files are saved as Jira attachments on the story, so they follow your site's permissions and retention.</li><li>Only allowed types are accepted: PNG, JPEG, GIF, WebP, MP4, WebM, PDF, plain text, JSON and CSV.</li><li>The declared type is never trusted. Binary files must match their file signature, and text files must be valid UTF-8.</li><li>File names are cleaned and shortened. There are no public links to evidence; every read goes through a permission check.</li><li>Video segments are notes stored beside the file. The file itself is never changed.</li></ul>
+<h2 id="tamper-evident-records">Tamper-evident records</h2>
+<p>SC Quality never edits or deletes saved report revisions, recorded run outcomes, policy versions or release decisions. Corrections are new records, and the storage layer refuses changes to these records.</p>
+<p>Saved revisions and signed release decisions carry a SHA-256 seal. If a record is changed outside SC Quality, for example directly in the database, the seal check fails and SC Quality shows it. This makes the records <strong>tamper-evident, not tamper-proof</strong>: a change can be detected, not prevented by the seal itself.</p>
+<p>Every significant action is written to an audit log, and every administration change is recorded with its before and after values.</p>
+<h2 id="automation-uploads">Automation uploads</h2>
+<ul><li>Upload tokens are random, shown once and stored only as SHA-256 hashes.</li><li>A token can only upload for its own project and repository.</li><li>The upload address gives fixed replies only. It accepts results; it cannot return data.</li><li>Results files are parsed with protections against oversized and malicious input. For example, XML documents with entity declarations are refused outright.</li><li>The client tools redact likely secrets (keys, tokens, passwords and credentials in URLs) from failure messages before sending. This is a safety net, not a guarantee, so keep secrets out of test output.</li><li>Which branch can change a test's official steps is set on the server by a project admin. A batch cannot choose its own trusted branch.</li></ul>
+<h2 id="exports">Exports</h2>
+<p>Exports (HTML, CSV and text) are generated from the permission-filtered report, so they never contain more than the person can see on screen. Exported HTML contains no script.</p>
+<h2 id="personal-data">Personal data</h2>
+<p>SC Quality stores Atlassian account IDs and display names only. It never stores email addresses or other profile details. A weekly job uses Atlassian's personal data reporting so that closed accounts are anonymised to &quot;Former user&quot;.</p>
+<p>Anything people type into tests, runs or notes is stored as typed. Please do not put sensitive personal data in test content.</p>
+<h2 id="logs">Logs</h2>
+<p>Production logs record counts, outcomes and error types only. They contain no customer content, names, account IDs or issue keys. Logs stay in Atlassian's developer console.</p>
+<h2 id="retention-and-deletion">Retention and deletion</h2>
+<ul><li>A daily job trims detailed step results after the retention period set in <strong>Administration, Retention</strong>. Run outcomes, latest runs, failure records, evidence records and saved revisions are always kept.</li><li>When a usage limit is reached, nothing is deleted to make room. If a licence lapses, data stays readable and nothing is deleted.</li><li>On uninstall, the app's stored data is handled under Atlassian's data lifecycle for Forge hosted storage. SC Software keeps no copy. Evidence attachments and bugs created from SC Quality are ordinary Jira content and stay in Jira.</li></ul>
+<h2 id="reporting-a-security-issue">Reporting a security issue</h2>
+<p>Please report suspected vulnerabilities privately. See <a href="../../security/index.html#reporting-a-security-issue">how to report a security issue</a>. Do not post details in public issues or discussions.</p>
+<p class="page-updated">Last updated 5 December 2026</p>
+</article>
+</main>
+<nav class="toc" aria-labelledby="toc-title"><p id="toc-title" class="toc-title">On this page</p><ol><li><a href="#runs-on-atlassian">Runs on Atlassian</a></li><li><a href="#where-data-lives">Where data lives</a></li><li><a href="#permissions-follow-jira">Permissions follow Jira</a></li><li><a href="#evidence">Evidence</a></li><li><a href="#tamper-evident-records">Tamper-evident records</a></li><li><a href="#automation-uploads">Automation uploads</a></li><li><a href="#exports">Exports</a></li><li><a href="#personal-data">Personal data</a></li><li><a href="#logs">Logs</a></li><li><a href="#retention-and-deletion">Retention and deletion</a></li><li><a href="#reporting-a-security-issue">Reporting a security issue</a></li></ol></nav>
+</div>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<p>&copy; 2026 SC Software. Documentation only: this site sells nothing and runs no code from other parties.</p>
+<nav aria-label="Footer"><ul>
+<li><a href="../../security/index.html">Security</a></li>
+<li><a href="../../accessibility/index.html">Accessibility</a></li>
+<li><a href="../../sc-quality/privacy/index.html">SC Quality privacy policy</a></li>
+<li><a href="../../roadmap/index.html">Roadmap</a></li>
+</ul></nav>
+<p class="footer-note">SC Software is an independent developer and is not affiliated with or endorsed by Atlassian. Atlassian, Jira and Confluence are trademarks of Atlassian. This site sets no cookies and uses no analytics.</p>
+</div>
+</footer>
+</body>
+</html>

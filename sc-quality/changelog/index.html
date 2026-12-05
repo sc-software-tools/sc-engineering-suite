@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SC Quality changelog | SC Engineering Suite</title>
+<meta name="description" content="High-level changelog for SC Quality while it is in development. No public release yet.">
+<link rel="canonical" href="https://sc-software-tools.github.io/sc-engineering-suite/sc-quality/changelog/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b1f3a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SC Engineering Suite">
+<meta property="og:title" content="SC Quality changelog">
+<meta property="og:description" content="High-level changelog for SC Quality while it is in development. No public release yet.">
+<meta property="og:url" content="https://sc-software-tools.github.io/sc-engineering-suite/sc-quality/changelog/">
+<meta property="og:image" content="https://sc-software-tools.github.io/sc-engineering-suite/assets/img/sc-quality/icon-512.png">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="../../index.html"><img src="../../favicon.svg" alt="" width="32" height="32"><span><span class="brand-name">SC Engineering Suite</span><span class="brand-by">by SC Software</span></span></a>
+<nav class="primary-nav" aria-label="Main"><ul><li><a href="../../index.html">Products</a></li><li><a href="../../sc-quality/index.html" aria-current="true">SC Quality</a></li><li><a href="../../roadmap/index.html">Roadmap</a></li><li><a href="../../security/index.html">Security</a></li><li><a href="../../accessibility/index.html">Accessibility</a></li></ul></nav>
+</div>
+</header>
+<div class="wrap page has-side">
+<nav class="side-nav" aria-label="SC Quality documentation"><p class="side-nav-title">SC Quality</p><ul><li><a href="../../sc-quality/index.html">Overview</a></li><li><a href="../../sc-quality/user-guide/index.html">User guide</a></li><li><a href="../../sc-quality/admin-guide/index.html">Administrator guide</a></li><li><a href="../../sc-quality/installation/index.html">Installation</a></li><li><a href="../../sc-quality/security/index.html">Security and data</a></li><li><a href="../../sc-quality/privacy/index.html">Privacy policy</a></li><li><a href="../../sc-quality/changelog/index.html" aria-current="page">Changelog</a></li><li><a href="../../sc-quality/support/index.html">Support</a></li></ul></nav>
+<main id="main" tabindex="-1">
+<article class="prose">
+<p class="page-status"><span class="badge badge-dev">In development</span></p>
+<h1>Changelog</h1>
+<div class="callout callout-note"><p class="callout-title">No public release yet</p><p>SC Quality has not been released. These notes summarise development so far, newest first. Numbered releases will be listed here once the app is on the Atlassian Marketplace.</p></div>
+<h2 id="release-decisions-and-team-workflow">Release decisions and team workflow</h2>
+<ul><li>Release decisions: Go, Go with conditions or No go against a versioned release policy, with sealed, signed records, a printable record and a JSON download.</li><li>Regression packs that stay current, with folders, and run plans that count only results from the plan's environment and build.</li><li>Optional test reviews, step suggestions when promoting an exploratory session, and video segments on evidence.</li><li>Opt-in leaderboards, seasons and challenges, private by default.</li><li>Undo for step changes in the test editor.</li><li>Automated accessibility checks with axe on every main screen, in light and dark themes.</li></ul>
+<h2 id="native-to-jira-and-confluence">Native to Jira and Confluence</h2>
+<ul><li>Raise real Jira bugs from failed runs, filled in from the run and linked to the affected stories.</li><li>Record a fix only once Jira shows the bug as done; failures close only on a passing retest on the fix build or later.</li><li>Report scopes from JQL queries and saved filters, run as the user.</li><li>Test completion gadget for Jira dashboards.</li><li>Publish and update test completion reports as Confluence pages.</li><li>Journeys: how stories across teams connect, and the tests they share.</li></ul>
+<h2 id="product-depth">Product depth</h2>
+<ul><li>Import test cases from Excel, Word and CSV with a mapping preview and a dry run; full export in a documented format.</li><li>Insights: pass rate, run rate, flaky tests, workflow analytics and an indicative forecast.</li><li>Administration: report policy, environments, lead and approver roles, usage and limits, retention, optional Jira automation rules and a change log.</li><li>Importers for .NET TRX, pytest JSON reports, Cucumber JSON and Cypress mochawesome.</li></ul>
+<h2 id="running-inside-jira">Running inside Jira</h2>
+<ul><li>The app runs on Atlassian Forge, with its own Forge SQL database per site.</li><li>Roles worked out from Jira permissions, with every read and write checked on the server.</li><li>Evidence saved as Jira attachments on the story.</li><li>Upload tokens and a per-site upload address for CI results.</li><li>Weekly personal data reporting and daily retention jobs.</li></ul>
+<h2 id="foundations">Foundations</h2>
+<ul><li>Testing panel on the story: acceptance criteria from the description, tests, step-by-step runs and evidence.</li><li>Exploratory sessions that stay out of the library until promoted.</li><li>A versioned test library with health flags.</li><li>Automatic test completion reports for tickets, epics, initiatives, sprints, releases and projects, with saved revisions and sign-off.</li><li>Failures, quarantine, concessions and retests on the right build.</li><li>Playwright reporter and JUnit XML import, with a local spool and retry.</li><li>Themes, accent colours, presets, density, keyboard shortcuts and a command palette.</li></ul>
+<p class="page-updated">Last updated 5 December 2026</p>
+</article>
+</main>
+
+</div>
+<footer class="site-footer">
+<div class="wrap footer-inner">
+<p>&copy; 2026 SC Software. Documentation only: this site sells nothing and runs no code from other parties.</p>
+<nav aria-label="Footer"><ul>
+<li><a href="../../security/index.html">Security</a></li>
+<li><a href="../../accessibility/index.html">Accessibility</a></li>
+<li><a href="../../sc-quality/privacy/index.html">SC Quality privacy policy</a></li>
+<li><a href="../../roadmap/index.html">Roadmap</a></li>
+</ul></nav>
+<p class="footer-note">SC Software is an independent developer and is not affiliated with or endorsed by Atlassian. Atlassian, Jira and Confluence are trademarks of Atlassian. This site sets no cookies and uses no analytics.</p>
+</div>
+</footer>
+</body>
+</html>
