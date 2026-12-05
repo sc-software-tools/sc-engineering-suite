@@ -11,7 +11,7 @@ updated: 5 December 2026
 ## Getting help
 
 :::note Support email
-Email [sc-developer@outlook.com](mailto:sc-developer@outlook.com?subject=%5BSC%20Quality%5D%20) with "[SC Quality]" at the start of the subject. SC Quality is in development and not yet listed on the Atlassian Marketplace; we will publish response times with the listing.
+Email [sc-developer@outlook.com](mailto:sc-developer@outlook.com?subject=%5BSC%20Quality%5D%20) with "[SC Quality]" at the start of the subject. Support hours are Monday to Friday, 9am to 5pm UK time, and we aim to reply within 2 working days. See the [support policy](/sc-quality/sla/).
 :::
 
 Until then, these pages answer most questions:

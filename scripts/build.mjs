@@ -156,6 +156,7 @@ const SECTIONS = {
       ['/sc-quality/dpa/', 'Data processing agreement'],
       ['/sc-quality/changelog/', 'Changelog'],
       ['/sc-quality/support/', 'Support'],
+      ['/sc-quality/sla/', 'Support policy'],
     ],
   },
 };
