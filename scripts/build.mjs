@@ -245,6 +245,8 @@ ${toc}
 <li><a href="/accessibility/">Accessibility</a></li>
 <li><a href="/sc-quality/privacy/">SC Quality privacy policy</a></li>
 <li><a href="/roadmap/">Roadmap</a></li>
+<li><a href="https://sc-software-tools.github.io/sc-utility-suite-dist/">SC Software apps</a></li>
+<li><a href="https://sc-software-tools.github.io/sc-games/">SC Games</a></li>
 </ul></nav>
 <p class="footer-note">SC Software is an independent developer and is not affiliated with or endorsed by Atlassian. Atlassian, Jira and Confluence are trademarks of Atlassian. This site sets no cookies and uses no analytics.</p>
 </div>
