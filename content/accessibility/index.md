@@ -31,7 +31,7 @@ SC Quality is in development. What has been checked:
 
 Not yet checked: a review with screen readers, the OLED dark theme, compact density and phone widths. Automated checks find only part of what matters, so we expect to find more to fix.
 
-## SC Flow, SC ReleaseReady and SC AuditPack
+## The delivery insight, release readiness and audit evidence apps
 
 These apps are in development. They will be checked in the same way before release.
 

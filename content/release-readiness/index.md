@@ -1,14 +1,14 @@
 ---
-title: SC ReleaseReady
-description: SC ReleaseReady is planned production release readiness for Jira, by SC Software. In development. Planned capabilities, not yet available.
+title: Release readiness
+description: A planned SC Engineering Suite app for production release readiness for Jira, by SC Software. In development. Planned capabilities, not yet available.
 status: In development
 ---
-# SC ReleaseReady
+# Release readiness
 
 <p class="lead">Production release readiness for Jira.</p>
 
 :::planned In development. Planned capabilities, not yet available.
-SC ReleaseReady is being designed and built. Nothing on this page is available today, and the capabilities may change before release.
+This app is being designed and built. Nothing on this page is available today, and the capabilities may change before release.
 :::
 
 ## The problem it addresses
@@ -24,8 +24,8 @@ Before a release goes to production, someone has to pull together the open work,
 
 ## How it will work
 
-SC ReleaseReady is planned as an Atlassian Forge app, following the same principles as SC Quality: it runs on Atlassian, keeps its data in Atlassian and follows Jira permissions. SC Quality already includes release decisions based on its own test completion reports; see the [SC Quality user guide](/sc-quality/user-guide/#release-decisions).
+This app is planned as an Atlassian Forge app, following the same principles as SC Quality: it runs on Atlassian, keeps its data in Atlassian and follows Jira permissions. SC Quality already includes release decisions based on its own test completion reports; see the [SC Quality user guide](/sc-quality/user-guide/#release-decisions).
 
 ## Availability
 
-SC ReleaseReady is coming to the Atlassian Marketplace. There is nothing to install yet. See the [roadmap](/roadmap/).
+This app is coming to the Atlassian Marketplace. There is nothing to install yet. See the [roadmap](/roadmap/).

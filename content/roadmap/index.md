@@ -9,9 +9,9 @@ description: The SC Engineering Suite roadmap at a high level: four apps for Jir
 | App | What it is for | Status |
 | --- | --- | --- |
 | [SC Quality](/sc-quality/) | Test management and quality engineering | In development. Core features built and tested inside Jira |
-| [SC Flow](/sc-flow/) | Engineering delivery intelligence | In development. Planned capabilities |
-| [SC ReleaseReady](/sc-releaseready/) | Production release readiness | In development. Planned capabilities |
-| [SC AuditPack](/sc-auditpack/) | Engineering evidence and audit preparation | In development. Planned capabilities |
+| [Delivery insight app](/delivery-insight/) | Engineering delivery intelligence | In development. Planned capabilities |
+| [Release readiness app](/release-readiness/) | Production release readiness | In development. Planned capabilities |
+| [Audit evidence app](/audit-evidence/) | Engineering evidence and audit preparation | In development. Planned capabilities |
 
 ## SC Quality
 
@@ -22,7 +22,7 @@ SC Quality is the furthest along. Before it is listed on the Atlassian Marketpla
 - a screen-reader review and the remaining accessibility checks;
 - the Marketplace listing itself, with a support channel and a final privacy policy.
 
-## SC Flow, SC ReleaseReady and SC AuditPack
+## The delivery insight, release readiness and audit evidence apps
 
 These apps are being designed. Their pages describe the problems they address and the capabilities we plan. Planned capabilities are not commitments and may change.
 

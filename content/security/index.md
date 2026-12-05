@@ -13,7 +13,7 @@ SC Software holds no security certification, and none of the apps has been exter
 
 ## Principles
 
-These principles are built into SC Quality today. SC Flow, SC ReleaseReady and SC AuditPack are in development and are being designed to the same principles.
+These principles are built into SC Quality today. The delivery insight, release readiness and audit evidence apps are in development and are being designed to the same principles.
 
 - **Runs on Atlassian.** The apps are Atlassian Forge apps. Screens, logic and storage run on Atlassian's platform. SC Software runs no servers that hold your data.
 - **Data stays in Atlassian.** App data is kept in Atlassian's Forge storage for your site, and files are kept as Jira attachments. The apps make no calls outside Atlassian.

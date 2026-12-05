@@ -1,14 +1,14 @@
 ---
-title: SC Flow
-description: SC Flow is planned engineering delivery intelligence for Jira, by SC Software. In development. Planned capabilities, not yet available.
+title: Delivery insight
+description: A planned SC Engineering Suite app for engineering delivery intelligence for Jira, by SC Software. In development. Planned capabilities, not yet available.
 status: In development
 ---
-# SC Flow
+# Delivery insight
 
 <p class="lead">Engineering delivery intelligence for Jira.</p>
 
 :::planned In development. Planned capabilities, not yet available.
-SC Flow is being designed and built. Nothing on this page is available today, and the capabilities may change before release.
+This app is being designed and built. Nothing on this page is available today, and the capabilities may change before release.
 :::
 
 ## The problem it addresses
@@ -25,8 +25,8 @@ Jira records every status change, but it is hard to turn that history into a cle
 
 ## How it will work
 
-SC Flow is planned as an Atlassian Forge app, following the same principles as SC Quality: it runs on Atlassian, keeps its data in Atlassian and follows Jira permissions. See the [security overview](/security/).
+This app is planned as an Atlassian Forge app, following the same principles as SC Quality: it runs on Atlassian, keeps its data in Atlassian and follows Jira permissions. See the [security overview](/security/).
 
 ## Availability
 
-SC Flow is coming to the Atlassian Marketplace. There is nothing to install yet. See the [roadmap](/roadmap/).
+This app is coming to the Atlassian Marketplace. There is nothing to install yet. See the [roadmap](/roadmap/).

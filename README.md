@@ -1,7 +1,7 @@
 # SC Engineering Suite documentation
 
 Public documentation website for the SC Engineering Suite, SC Software's family of apps for Jira and Confluence:
-SC Quality, SC Flow, SC ReleaseReady and SC AuditPack. All four apps are in development.
+SC Quality and the further apps in development (delivery insight, release readiness and audit evidence).
 
 Published at <https://sc-software-tools.github.io/sc-engineering-suite/>.
 
