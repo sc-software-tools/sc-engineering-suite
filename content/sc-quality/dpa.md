@@ -77,4 +77,4 @@ If this agreement conflicts with other terms between us about personal data, thi
 
 ## Contact
 
-Questions about this agreement: contact details will be published here with the Marketplace listing.
+Questions about this agreement: email [sc-developer@outlook.com](mailto:sc-developer@outlook.com?subject=%5BSC%20Quality%5D%20DPA) with "[SC Quality]" in the subject. Our postal address is available on request.

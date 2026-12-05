@@ -14,7 +14,7 @@ This is a draft. It describes how SC Quality handles data as the app is built to
 
 ## Who we are
 
-SC Quality is made by SC Software ("we", "us"). Contact details for privacy questions will be published here with the Marketplace listing.
+SC Quality is made by SC Software ("we", "us"), a UK sole trader business based in Wales. For privacy questions, email [sc-developer@outlook.com](mailto:sc-developer@outlook.com?subject=%5BSC%20Quality%5D%20Privacy) with "[SC Quality]" in the subject. Our postal address is available on request.
 
 ## Our role under data protection law
 
@@ -73,7 +73,7 @@ The app writes short technical logs to Atlassian's developer console. They conta
 
 ## Your rights
 
-You can ask to access, correct or delete personal data. Most requests are best handled by your Jira site administrator, who controls the data in your site. You can also contact us once the privacy contact is published. You have the right to complain to your data protection regulator (in the UK, the Information Commissioner's Office).
+You can ask to access, correct or delete personal data. Most requests are best handled by your Jira site administrator, who controls the data in your site. You can also contact us at [sc-developer@outlook.com](mailto:sc-developer@outlook.com?subject=%5BSC%20Quality%5D%20Privacy). You have the right to complain to your data protection regulator (in the UK, the Information Commissioner's Office).
 
 ## This website
 

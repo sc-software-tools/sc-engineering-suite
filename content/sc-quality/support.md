@@ -10,8 +10,8 @@ updated: 5 December 2026
 
 ## Getting help
 
-:::note Support channel coming with the Marketplace listing
-SC Quality is not yet available, so there is no support channel yet. A support channel will open when SC Quality is listed on the Atlassian Marketplace, and this page will say how to use it.
+:::note Support email
+Email [sc-developer@outlook.com](mailto:sc-developer@outlook.com?subject=%5BSC%20Quality%5D%20) with "[SC Quality]" at the start of the subject. SC Quality is in development and not yet listed on the Atlassian Marketplace; we will publish response times with the listing.
 :::
 
 Until then, these pages answer most questions:
@@ -22,7 +22,7 @@ Until then, these pages answer most questions:
 
 ## What to include when you ask for help
 
-When the support channel is open, these details help us answer quickly:
+These details help us answer quickly:
 
 - what you were doing, what you expected and what happened;
 - the page in SC Quality and the exact message shown, if any;
