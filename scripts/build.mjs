@@ -153,6 +153,7 @@ const SECTIONS = {
       ['/sc-quality/installation/', 'Installation'],
       ['/sc-quality/security/', 'Security and data'],
       ['/sc-quality/privacy/', 'Privacy policy'],
+      ['/sc-quality/dpa/', 'Data processing agreement'],
       ['/sc-quality/changelog/', 'Changelog'],
       ['/sc-quality/support/', 'Support'],
     ],
