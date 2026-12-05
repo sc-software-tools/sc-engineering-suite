@@ -16,6 +16,10 @@ This is a draft. It describes how SC Quality handles data as the app is built to
 
 SC Quality is made by SC Software ("we", "us"). Contact details for privacy questions will be published here with the Marketplace listing.
 
+## Our role under data protection law
+
+For the data your team puts into the app, your organisation is the **controller** and SC Software is a **processor** acting on your instructions. Atlassian hosts the app's storage on its Forge platform as part of your Atlassian Cloud site. Organisations that need written processing terms can use our [data processing agreement](/sc-quality/dpa/).
+
 ## What this policy covers
 
 This policy covers the SC Quality app for Jira Cloud and its Confluence publishing feature ("the app"). It does not cover Jira, Confluence or other Atlassian products; Atlassian's own privacy policy covers those. A short note about this documentation website is at the end.
