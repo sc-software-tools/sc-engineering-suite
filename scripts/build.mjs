@@ -310,6 +310,17 @@ if (problems.length) {
   process.exit(1);
 }
 
+// Links that leave this site (including the sister SC sites) open in a new tab, so readers never lose their place.
+const SELF = 'https://sc-software-tools.github.io/sc-engineering-suite';
+function externalTabs(html) {
+  return html.replace(/<a ([^>]*?)href="(https?:\/\/[^"]+)"([^>]*)>/g, (all, before, href, after) => {
+    if (href.startsWith(SELF) || /\btarget=/.test(before + after)) return all;
+    const attrs = (before + after).replace(/\s*rel="[^"]*"/, '');
+    return `<a ${attrs.trim() ? attrs.trim() + ' ' : ''}href="${href}" target="_blank" rel="noopener noreferrer">`;
+  });
+}
+for (const [file, html] of outputs) if (file.endsWith('.html')) outputs.set(file, externalTabs(html));
+
 let stale = 0;
 for (const [file, html] of outputs) {
   const current = existsSync(file) ? readFileSync(file, 'utf8') : null;
