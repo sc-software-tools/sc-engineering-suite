@@ -31,5 +31,5 @@ description: "Requirements, installing {{ flow }} in Jira Cloud, the scopes it a
 ## Onboarding your team
 
 1. Check **Settings** for the team: the reporting period, whether to count calendar days or working days only, and how each status counts (to do, active, waiting, blocked or done). Correct any status the app has classified differently from how your team uses it.
-2. Read the **Overview** together. Open "Why this recommendation" on each one to see the rule, the threshold and the issues behind it.
+2. Read the **Overview** together. Open "Why {{ flow }} says this" on each one to see the rule, the threshold and the issues behind it.
 3. At the end of a sprint, build the **sprint report** from the Sprints tab and paste it into your retrospective notes.
