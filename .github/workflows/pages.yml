@@ -1,0 +1,71 @@
+# Build the documentation with MkDocs and publish it to GitHub Pages, then tell IndexNow search engines.
+# Repository settings: Pages, Source "GitHub Actions". Free for public repositories; the one secret, BUSINESS_ADDRESS, is the
+# postal address shown on the published pages and kept out of this repository.
+name: Publish documentation
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Build (fails on any broken internal link or anchor)
+        env:
+          BUSINESS_ADDRESS: ${{ secrets.BUSINESS_ADDRESS }}
+        run: mkdocs build --strict
+      - name: Check that no placeholder is published
+        run: "! grep -rlE 'BUSINESS_ADDRESS|CONTACT_EMAIL' site"
+      - name: Check links and that nothing loads from a third party
+        run: python tools/check_links.py site
+      - name: Check that pages use the shared names and contacts, and that no TODO note is published
+        run: python tools/check_vars.py site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Accessibility check with axe (WCAG 2.2 A and AA, light and dark, 1440 and 360 pixels)
+        run: |
+          npm install --no-save --prefix .axe playwright@1.61.1 axe-core@4.14.1
+          npx --prefix .axe playwright install --with-deps chromium
+          NODE_PATH=.axe/node_modules node tools/check_axe.cjs site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Tell IndexNow engines (Bing, Yandex, Seznam, Naver and others) about every page in the sitemap
+        run: |
+          SITE="https://docs.scsoftwarehq.com"
+          KEY="c4e8a1f39b7d2e5a8c1f0d3b6a9e2f4a"
+          URLS=$(curl -s "$SITE/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed 's#</\?loc>##g' | python3 -c 'import json,sys; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+          BODY=$(python3 -c "import json,sys; print(json.dumps({'host':'docs.scsoftwarehq.com','key':'$KEY','keyLocation':'$SITE/$KEY.txt','urlList':json.loads(sys.argv[1])}))" "$URLS")
+          curl -s -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" -H "Content-Type: application/json; charset=utf-8" -d "$BODY"

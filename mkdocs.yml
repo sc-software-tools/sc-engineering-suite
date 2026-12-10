@@ -1,0 +1,194 @@
+site_name: "{{ suite }} documentation"
+site_url: https://docs.scsoftwarehq.com/
+site_description: "Documentation and support for {{ company }}'s apps for Jira Cloud. {{ quality }}, {{ flow }}, {{ releaseready }} and {{ auditpack }}."
+site_author: "{{ company }}"
+copyright: "Copyright &copy; 2026 {{ company }}. Atlassian, Jira and Confluence are trademarks of Atlassian. {{ company }} is not affiliated with or endorsed by Atlassian."
+docs_dir: docs
+strict: true
+
+theme:
+  name: material
+  language: en
+  # No Google Fonts: the site loads nothing from third parties (privacy policy, section 10).
+  font: false
+  logo: assets/img/sc-engineering-mark-512.png
+  favicon: favicon.svg
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to the dark theme
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to the light theme
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - navigation.path
+    - search.suggest
+    - search.highlight
+    - search.share
+    - toc.follow
+    - content.code.copy
+
+extra:
+  generator: false
+  # Shared names and commercial details: the one place to change them. Pages, titles, the navigation and the lines
+  # above write the key in double braces, such as {{ quality }} (hooks/variables.py); tools/check_vars.py fails if a
+  # page writes one of these values out.
+  vars:
+    company: SC Software
+    suite: SC Engineering Suite
+    quality: SC Quality
+    flow: SC DeliveryLens
+    releaseready: SC ReleaseReady
+    auditpack: SC AuditBinder
+    support_email: support@scsoftwarehq.com
+    # Postal address: a placeholder here. The publishing workflow fills it in from a repository secret (hooks/variables.py).
+    business_address: BUSINESS_ADDRESS
+    support_hours: Monday to Friday, 9am to 5pm UK time
+    support_hours_detail: Monday to Friday, 9am to 5pm UK time (GMT, or BST in summer), excluding public holidays in England and Wales
+    first_response: 2 working days
+    first_response_critical: 1 working day (same working day where we can)
+    updates_critical: Every working day until resolved or worked around
+    updates_major: Every 2 working days
+    security_acknowledge: within 2 working days
+
+hooks:
+  - hooks/variables.py
+
+extra_css:
+  - assets/css/extra.css
+
+extra_javascript:
+  - assets/js/extra.js
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: false
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.tabbed:
+      alternate_style: true
+  # Shared blocks (the support targets table) live once in snippets/ and are included with --8<--.
+  - pymdownx.snippets:
+      base_path: [snippets]
+      check_paths: true
+
+plugins:
+  - search:
+      lang: en
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+not_in_nav: |
+  /google75eb6a423f397438.html
+
+nav:
+  - Home:
+      - index.md
+      - Getting help: support/index.md
+      - Security overview: security/index.md
+      - Privacy policy (draft): privacy/index.md
+      - Accessibility: accessibility/index.md
+      - Roadmap: roadmap/index.md
+  - "{{ quality }}":
+      - sc-quality/index.md
+      - Get started:
+          - Installation and onboarding: sc-quality/installation.md
+          - Your first week: sc-quality/onboarding.md
+      - User guide:
+          - sc-quality/user-guide/index.md
+          - Testing a story: sc-quality/user-guide/testing-a-story.md
+          - Library and reviews: sc-quality/user-guide/library.md
+          - Work items and Home: sc-quality/user-guide/work-items.md
+          - Reports: sc-quality/user-guide/reports.md
+          - Release decisions: sc-quality/user-guide/release-decisions.md
+          - Regression packs and run plans: sc-quality/user-guide/regression.md
+          - Failures, defects and concessions: sc-quality/user-guide/failures.md
+          - Insights and journeys: sc-quality/user-guide/insights.md
+          - Automation Composer: sc-quality/user-guide/composer.md
+          - Import and export: sc-quality/user-guide/import-export.md
+          - Personal settings and shortcuts: sc-quality/user-guide/settings.md
+      - Administrator guide:
+          - sc-quality/admin-guide/index.md
+          - Permissions and scopes: sc-quality/admin-guide/permissions.md
+          - Administration settings: sc-quality/admin-guide/administration.md
+          - Usage limits and licence states: sc-quality/admin-guide/usage-and-licence.md
+          - Data retention and capacity: sc-quality/admin-guide/data-retention.md
+          - Upgrades and uninstalling: sc-quality/admin-guide/upgrades-and-uninstall.md
+      - Automation:
+          - sc-quality/automation/index.md
+          - Configuration reference: sc-quality/automation/configuration.md
+          - Playwright: sc-quality/automation/playwright.md
+          - JUnit XML: sc-quality/automation/junit-xml.md
+          - .NET, pytest, Cucumber, Cypress and API tests: sc-quality/automation/other-formats.md
+          - Native plugins: sc-quality/automation/native-plugins.md
+          - Uploads, spool and retries: sc-quality/automation/uploads.md
+          - CI/CD pipelines: sc-quality/automation/ci-cd.md
+      - Migration:
+          - sc-quality/migration/index.md
+          - Sources and formats: sc-quality/migration/sources.md
+          - Migrated data and uninstalling: sc-quality/migration/lifecycle.md
+      - API, CLI and MCP:
+          - sc-quality/api/index.md
+          - Results upload API: sc-quality/api/ingest.md
+          - Agent API: sc-quality/api/agent.md
+          - Command line (scq): sc-quality/api/cli.md
+          - MCP server for AI assistants: sc-quality/api/mcp.md
+      - Troubleshooting: sc-quality/troubleshooting.md
+      - Known limitations: sc-quality/limitations.md
+      - Security and data handling: sc-quality/security.md
+      - Privacy policy (draft): sc-quality/privacy.md
+      - Data processing agreement (draft): sc-quality/dpa.md
+      - Release notes: sc-quality/changelog.md
+      - Support: sc-quality/support.md
+      - Support policy: sc-quality/sla.md
+  - "{{ flow }}":
+      - delivery-insight/index.md
+      - Installation and onboarding: delivery-insight/installation.md
+      - User guide: delivery-insight/user-guide.md
+      - Administrator guide: delivery-insight/admin-guide.md
+      - Known limitations: delivery-insight/limitations.md
+      - Release notes: delivery-insight/changelog.md
+  - "{{ releaseready }}":
+      - release-readiness/index.md
+      - Installation and onboarding: release-readiness/installation.md
+      - User guide: release-readiness/user-guide.md
+      - Administrator guide: release-readiness/admin-guide.md
+      - Known limitations: release-readiness/limitations.md
+      - Release notes: release-readiness/changelog.md
+  - "{{ auditpack }}":
+      - audit-evidence/index.md
+      - Installation and onboarding: audit-evidence/installation.md
+      - User guide: audit-evidence/user-guide.md
+      - Administrator guide: audit-evidence/admin-guide.md
+      - Known limitations: audit-evidence/limitations.md
+      - Release notes: audit-evidence/changelog.md

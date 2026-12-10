@@ -1,2 +1,6 @@
 PUBLISH_CHECKLIST.md
 node_modules/
+.venv/
+site/
+__pycache__/
+.axe/

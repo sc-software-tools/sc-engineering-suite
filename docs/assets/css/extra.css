@@ -1,0 +1,41 @@
+/* SC Engineering Suite colours (docs/brand in the product repository). Contrast checked against WCAG AA. */
+:root,
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #0b3f4c;
+  --md-primary-fg-color--light: #0e7c86;
+  --md-primary-fg-color--dark: #072b34;
+  --md-primary-bg-color: #ffffff;
+  --md-accent-fg-color: #0a6a73;
+  --md-typeset-a-color: #0a6a73;
+}
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #0b3f4c;
+  --md-primary-fg-color--light: #0e7c86;
+  --md-primary-fg-color--dark: #072b34;
+  --md-accent-fg-color: #7fdde4;
+  --md-typeset-a-color: #7fdde4;
+}
+/* Screenshots: a quiet border so light screenshots stand out on a light page. */
+.md-typeset figure img,
+.md-typeset img.shot {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+}
+.md-typeset figure { margin: 1.2em 0; }
+.md-typeset figcaption { font-size: 0.75rem; max-width: 100%; }
+/* Status labels used on overview pages. */
+.md-typeset .badge {
+  display: inline-block; padding: 0.05em 0.6em; border-radius: 1em; font-size: 0.7rem; font-weight: 600;
+  background: #fdecc8; color: #5a3a00;
+}
+[data-md-color-scheme="slate"] .md-typeset .badge { background: #4a3a12; color: #ffe7b0; }
+.md-typeset .grid.cards img.app-icon { width: 36px; height: 36px; vertical-align: middle; margin-right: 0.4em; border: 0; }
+/* Accessibility (axe, WCAG 2.2 AA): links in text are underlined, not told apart by colour alone. */
+.md-typeset a:not(.headerlink):not(.md-button) { text-decoration: underline; text-underline-offset: 0.15em; }
+/* Code comments readable at 4.5:1 in the light scheme. */
+[data-md-color-scheme="default"] { --md-code-hl-comment-color: #5c6470; --md-code-hl-variable-color: #5c6470; }
+/* Navigation links at least 24 by 24 CSS pixels. */
+.md-nav__container > a, .md-nav__link { min-height: 24px; min-width: 24px; }
+/* Accessibility (axe target-size): the theme keeps the active section heading sticky with a wide shadow, which covered
+   parts of the links below it while the navigation scrolled. Keep it in the flow instead. */
+.md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link { position: static; box-shadow: none; }

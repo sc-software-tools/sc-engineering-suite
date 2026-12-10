@@ -1,55 +1,88 @@
 # SC Engineering Suite documentation
 
-Public documentation website for the SC Engineering Suite, SC Software's family of apps for Jira and Confluence:
-SC Quality and the further apps in development (delivery insight, release readiness and audit evidence).
+Public documentation and support site for SC Software's apps for Jira Cloud: SC Quality, SC DeliveryLens, SC ReleaseReady
+and SC AuditBinder.
 
-Published at <https://sc-software-tools.github.io/sc-engineering-suite/>.
+Published at <https://docs.scsoftwarehq.com/>.
 
 This repository contains **documentation only**. It holds no source code for the apps, no customer data and no
 credentials. The site sells nothing: there is no checkout, no sign-in, no cookies, no analytics and no third-party
-scripts or fonts.
+scripts or fonts (Google Fonts are switched off; search runs in the browser from a local index).
 
 ## Layout
 
 | Path | What it is |
 | --- | --- |
-| `content/` | Page sources: front matter plus a small Markdown subset (see `scripts/build.mjs`) |
-| `scripts/build.mjs` | Zero-dependency build. Renders `content/` into HTML at the repository root, writes `sitemap.xml` and `robots.txt`, and fails on em dashes, en dashes or broken internal links |
-| `scripts/serve.mjs` | Zero-dependency local preview server |
-| `assets/` | Stylesheet and images |
-| `index.html`, `*/index.html`, `404.html`, `sitemap.xml`, `robots.txt` | Built output, committed so GitHub Pages can serve the branch as it is |
-| `.nojekyll` | Tells GitHub Pages to serve the files as they are, without Jekyll |
+| `docs/` | Page sources (Markdown) and static files: images, favicon, `robots.txt`, the search-engine verification files |
+| `docs/assets/img/<app>/` | Screenshots, all 1440 x 900, taken from the local demo builds with synthetic data |
+| `mkdocs.yml` | Site configuration and the navigation |
+| `requirements.txt` | Pinned build tools |
+| `tools/check_links.py` | Link checker for the built site (standard library only) |
+| `hooks/variables.py` | Fills in shared names and commercial details from `extra.vars` in `mkdocs.yml`, and drops TODO notes from the output |
+| `snippets/` | Shared blocks included with `--8<--` (the support targets table) |
+| `tools/check_vars.py` | Fails if a page writes out a shared value instead of its variable, or if a TODO note or `{{ name }}` reaches the built site; lists open TODO notes |
+| `tools/check_axe.cjs` | axe accessibility check of the built site (needs Node with `playwright` and `axe-core`) |
+| `.github/workflows/pages.yml` | Builds, checks and publishes to GitHub Pages on a push to `main` |
 
 ## Build and preview
 
-Requires Node.js 26. There are no packages to install.
+Requires Python 3.10 or later.
 
 ```sh
-node scripts/build.mjs          # build the site into the repository root
-node scripts/build.mjs --check  # fail if the committed output is out of date
-node scripts/serve.mjs          # preview at http://127.0.0.1:4541/sc-engineering-suite/
+python -m venv .venv
+.venv/Scripts/pip install -r requirements.txt      # Linux and macOS: .venv/bin/pip
+.venv/Scripts/mkdocs serve -a 127.0.0.1:4906       # preview at http://127.0.0.1:4906/
+.venv/Scripts/mkdocs build --strict                # build into site/; fails on broken links or anchors
+python tools/check_links.py site                   # links, anchors and third-party resources
+python tools/check_links.py site --external        # also request every external link once
+.venv/Scripts/python tools/check_vars.py site      # shared variables used everywhere, no TODO note published
+NODE_PATH=<node_modules with playwright and axe-core> node tools/check_axe.cjs site 4973   # axe, 14 pages x 4
 ```
 
-Edit pages in `content/`, run the build, and commit both the source and the built files. Never edit the built HTML by
-hand; the next build overwrites it.
+## Publishing (GitHub Pages)
 
-Links inside `content/` are written from the site root (for example `/sc-quality/user-guide/`). The build turns them
-into relative links, so the site works under the `/sc-engineering-suite/` base path and when opened from disk. The
-404 page uses the full base path, because GitHub Pages serves it from any address.
+Settings, Pages, Source: **GitHub Actions**. `pages.yml` builds with `--strict`, runs the link checker, deploys, then
+notifies IndexNow. The built site is not committed. Public URLs are unchanged from the earlier hand-built site
+(`/sc-quality/`, `/sc-quality/security/`, `/sc-quality/privacy/`, `/sc-quality/dpa/`, `/sc-quality/support/`,
+`/sc-quality/sla/`, `/security/` and so on), so the Marketplace listing links keep working.
 
-## Publishing
+GitHub Pages terms: GitHub Pages "is not intended for or allowed to be used as a free web hosting service to run your
+online business, e-commerce site, or any other website that is primarily directed at either facilitating commercial
+transactions or providing commercial software as a service (SaaS)" ([GitHub Terms for Additional Products and
+Features, GitHub Pages](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#pages)).
+This site is product documentation with no transactions, so keep it that way: no prices, checkout or sign-up. Limits:
+published site at most 1 GB, soft bandwidth limit 100 GB a month
+([GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)).
 
-GitHub Pages, deploy from a branch: branch `main`, folder `/ (root)`. No workflow is needed. Canonical URLs, Open
-Graph tags and the sitemap use `https://sc-software-tools.github.io/sc-engineering-suite/`; change `SITE_URL` and
-`BASE_PATH` in `scripts/build.mjs` if the address changes.
+## Licences of the build tools
+
+All free for commercial use; none is shipped in the published site except the theme's own scripts and styles.
+
+| Tool | Licence |
+| --- | --- |
+| MkDocs 1.6.1 | BSD-2-Clause |
+| Material for MkDocs 9.7.7 | MIT |
+| pymdown-extensions, mkdocs-material-extensions | MIT |
+| Python-Markdown, Babel, Click, MarkupSafe | BSD-3-Clause |
+| Pygments | BSD-2-Clause |
+| Jinja2 | BSD |
+| PyYAML, paginate, backrefs | MIT |
+
+Keep MkDocs on 1.x: the Material team reports that MkDocs 2.0 is unlicensed and incompatible with the theme.
 
 ## Writing rules
 
-- Plain, direct British English. No em dashes or en dashes (the build refuses them).
-- Describe only what is built and tested. Label anything unreleased as in development or planned.
-- No prices, release dates, customer counts, certification or compliance claims, or claims of Marketplace
+- Plain, direct British English. No em dashes or en dashes, no "(s)" plurals.
+- Describe only what is built and tested. Say plainly when something is not yet available.
+- No prices, plan names, release dates, customer counts, certification or compliance claims, or claims of Marketplace
   availability until a listing is live.
-- No internal identifiers, site names, personal data or credentials.
+- Product names, the company name, the support email, support hours, response targets and the postal address are
+  variables in `extra.vars` in `mkdocs.yml`. Pages write `{{ quality }}`, `{{ support_email }}` and so on, never the
+  value; `tools/check_vars.py` fails the build otherwise. A rename is one edit there. In front matter,
+  quote a value that holds a variable (`title: "{{ quality }} support"`).
+- Notes for the next refresh go in the page as `<!-- TODO(topic): ... -->` on a line of their own. They are removed
+  from the output and listed by `tools/check_vars.py`.
+- No internal identifiers, site names, personal data or credentials. Screenshots use synthetic data only.
 
 ## Licence
 
