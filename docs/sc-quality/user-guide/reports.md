@@ -14,7 +14,7 @@ A test completion report answers "is this done?" for any scope, worked out from 
 
 ## Choosing a scope
 
-On **Reports**, pick a scope type and the item: a ticket, a group of tickets, an epic, an initiative, a sprint, a release (fix version) or a whole project. Epics and initiatives include everything beneath them, without counting shared tests twice.
+On **Reports**, choose the project first (it starts on the one you are in), then what to cover: a ticket, a group of tickets, an epic, an initiative, a sprint, a release (fix version) or a whole project. Epics and initiatives include everything beneath them, without counting shared tests twice.
 
 Inside Jira you can also scope a report by a **JQL query** or a **saved filter**. Jira runs the query as you. If a query matches more issues than a report can include, the report says so; such a report cannot be saved or signed off, so narrow the query first.
 
@@ -36,7 +36,7 @@ Every report has one overall status, with the reasons listed underneath:
 
 ## Two views
 
-The **executive** view shows the status, a plain summary, the key numbers and a breakdown by team. The **detailed** view lists every story with each test link's result, the reason, the build, the environment and the evidence.
+The **executive** view shows the status, a plain summary, the key numbers, whether the tests were reviewed, and a breakdown by team. Choose a number to see what it counts: work items open in Jira, and tests, failures and defects open in the report. The **detailed** view lists every story with each test link's result, the reason, the build, the environment and the evidence.
 
 ## Saving and signing off
 

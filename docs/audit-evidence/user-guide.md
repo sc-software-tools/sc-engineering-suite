@@ -62,3 +62,9 @@ Exports need you to see every issue in the pack.
 - **History** shows completeness over time for each template and scope, from the packs you can see. Generate a pack for the same scope again to track progress through an audit period.
 - **Activity** lists who generated, opened, exported and archived packs.
 - **Integrity**, **Check all packs**: recomputes every stored pack's seal and checks that each links to the pack before it. Changes to stored packs become detectable; the check cannot prevent them.
+
+## Appearance
+
+The palette button at the foot of the menu changes how the app looks for you, and nobody else: ready-made presets, a theme that matches your Jira (or light, dark or OLED dark), an accent colour, spacing, motion, and themes you make yourself. Every colour is checked for contrast before you can use it. Colours that carry meaning, such as passed and failed, never change.
+
+Your choice is remembered in your browser. **Back to the standard look** undoes it.

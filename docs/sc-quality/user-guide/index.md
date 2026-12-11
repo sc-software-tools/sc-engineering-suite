@@ -26,7 +26,8 @@ This guide is for testers, test leads, approvers and delivery managers. Administ
 | Library | Every maintained test, its versions, health and history, in folders | [Library and reviews](library.md) |
 | Composer | Compose automated scenarios from registered components, run by your own runner | [Automation Composer](composer.md) |
 | Regression | Regression packs, active runs and history | [Regression packs and run plans](regression.md) |
-| Reviews | Test reviews you have been asked for, or asked others for | [Library and reviews](library.md#reviews) |
+| Execution | Run a test: the next one that is yours, or any test you choose | [Recording a result](regression.md#recording-a-result) |
+| My work | Your tests to run, reviews to answer and concessions to sign off | [Running tests](regression.md#sharing-the-work-out), [reviews](library.md#reviews) and [concessions](failures.md#concessions) |
 | Failures | Known failures, quarantine, defects, concessions and retests | [Failures, defects and concessions](failures.md) |
 | Reports | Test completion reports, revisions, sign-off and exports | [Reports](reports.md) |
 | Insights | Trends, flaky tests and workflow analytics | [Insights and journeys](insights.md) |

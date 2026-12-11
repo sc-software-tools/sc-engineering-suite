@@ -14,7 +14,7 @@ A failed test opens a failure record that stays open until a retest on the right
 
 ## The Failures page
 
-**Failures** groups open failures as known failures, quarantined and retest pending, with the test, the stories it affects, the last failing run and any defect or concession. It covers every project you can see.
+**Failures** groups open failures as known failures, quarantined and retest pending, with the test, the stories it affects, the last failing run and any defect or concession. It opens on the project you are in; choose **All projects** to see the rest. Testers look into failures, raise bugs and retest. Leads quarantine. Approvers decide concessions.
 
 ## Defects
 
@@ -35,14 +35,20 @@ The failure then moves to **retest pending**. It closes only when the test passe
 
 ## Quarantine
 
-A test lead can quarantine a known flaky failure for up to the maximum an administrator sets (30 days by default), with a reason, a linked defect and what would end it. Quarantine never turns a failure into a pass.
+A test lead can set a known failure aside for a while, so it does not distract from new ones. It needs a linked bug, a reason, an end date (up to the longest an administrator allows, 30 days by default) and what would end it sooner. It still shows and still counts as a failure, and it comes back by itself on the end date.
+
+A failure has one quarantine at a time. **Change quarantine** edits or ends it, and the **History** button shows every change, with who made it and when.
 
 ## Concessions
 
-When a release needs to go ahead with a known failure, request a concession with:
+A concession says "we know this fails, and we accept it for now". Choose **Concession** beside a failure and give:
 
 - the reason, the risk and the impact;
-- any compensating controls;
-- an expiry date and the scope it covers.
+- anything that limits the risk;
+- an end date and the scope it covers.
 
-Only an approver on every project in that scope can approve it, and never the person who asked. An approved concession shows the report as **Complete with concessions**; the failure is still shown and is never counted as a pass. Concessions expire, can be rejected, and are flagged for review if a new failure appears on a different build.
+A failure can have one open concession at a time. You can change yours while it waits; what it said before is kept in its history.
+
+It then waits under **My work, To sign off**. Only an approver on every project in that scope can decide, and never the person who asked. The list names who can. **Decided** keeps every earlier decision, with the note.
+
+An approved concession shows the report as **Complete with concessions**; the failure still counts as a failure. Concessions end on their date and are flagged if a new failure appears on a different build.

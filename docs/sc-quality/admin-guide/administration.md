@@ -82,6 +82,8 @@ Every administration change, with who made it, when, and the values before and a
 
 Achievements and leaderboards: off or on, private by default, points and daily caps. **Settings, Workflow** also lets you switch review requests off and set leaderboard seasons and challenges.
 
+**Uploaded pictures.** People can upload a picture as their icon. It is shrunk to a small square first (40 KB at most), each person has one, and a new upload replaces the old. Turn off **Allow uploaded pictures** to refuse uploads and show existing pictures as initials; built icons stay available. The **Uploaded pictures** list shows every picture, including on private profiles, so you can remove one that should not be there. The person goes back to their initials, and the change log records who removed it and why.
+
 ## Agent access
 
 Agent keys, for the command line and AI assistants, are not part of the first release; **Settings, Agent access** appears when they are. See [API, CLI and MCP](../api/index.md).

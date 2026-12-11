@@ -33,7 +33,7 @@ Not yet checked: a review with screen readers, the OLED dark theme, compact dens
 
 ## {{ flow }}, {{ releaseready }} and {{ auditpack }}
 
-Each app's main screens are checked with axe against WCAG 2.1 level A and AA rules in light and dark themes as part of its automated browser tests. A screen-reader review has not been done.
+Each app's main screens and its **Appearance** panel are checked with axe against WCAG 2.0, 2.1 and 2.2 level A and AA rules, in light, dark, OLED and a personal theme, as part of its automated browser tests. Text over the apps' background colour is checked separately: the colour weakens itself until every text colour keeps at least 4.5:1, whatever theme or accent someone chooses. A screen-reader review has not been done.
 
 Automated checks find only part of what matters, so we expect to find more to fix.
 

@@ -71,3 +71,9 @@ On **Go/no-go**, choose **Go**, **Go with exceptions** or **No go**, write a jus
 ![The Governance page for the last 12 months with counts of releases, readiness and decisions, seal problems, active waivers, median days to decision, and a table of releases. Synthetic demo data.](../assets/img/release-readiness/governance.png)
 <figcaption>Release governance. Synthetic data.</figcaption>
 </figure>
+
+## Appearance
+
+The palette button at the foot of the menu changes how the app looks for you, and nobody else: ready-made presets, a theme that matches your Jira (or light, dark or OLED dark), an accent colour, spacing, motion, and themes you make yourself. Every colour is checked for contrast before you can use it. Colours that carry meaning, such as passed and failed, never change.
+
+Your choice is remembered in your browser. **Back to the standard look** undoes it.

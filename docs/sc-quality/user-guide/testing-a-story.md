@@ -7,6 +7,12 @@ description: "Acceptance criteria, writing and running tests, evidence, explorat
 
 Everything for one story happens in its panel: acceptance criteria, tests, runs and evidence.
 
+## On the Jira ticket
+
+**On the right**, under the ticket's details, **Testing** shows how far testing has got: a ring of results, what needs attention, and a button to open the testing. It is there on every ticket. When it is folded, a coloured label still says, for example, "2 to run" or "1 failed".
+
+**In the middle**, the {{ quality }} panel shows the same card with the first tests, each with a **Run** button. Choose **Show details** for everything below. To see the panel on every ticket, a Jira administrator opens its **•••** menu and chooses **Show for all work items**, once in each project. **Administration**, then **Jira tickets**, shows how. Otherwise people add it to a ticket with the {{ quality }} button under the ticket's title.
+
 <figure markdown>
 ![The {{ quality }} panel on story WEB-101 in the dark theme, with the Complete status, three passed acceptance criteria and the story's tests. Synthetic demo data.](../../assets/img/sc-quality/story-panel-dark.png)
 <figcaption>The testing panel on a story, in the dark theme. Synthetic data.</figcaption>
@@ -15,6 +21,14 @@ Everything for one story happens in its panel: acceptance criteria, tests, runs 
 ## Acceptance criteria
 
 {{ quality }} reads acceptance criteria from the story description. Write them as a bulleted or numbered list under a line such as "Acceptance criteria:". Each appears in the panel as AC1, AC2 and so on, with its coverage: **Passed**, **Failed**, **Not run** or **Not covered**.
+
+{{ quality }} shows the criteria it found and waits for you to accept them:
+
+- **Add and create a test** accepts the criterion and writes a first test for it, ready to run. Open the test to make its steps more exact.
+- **Add only** accepts it without a test. **Create a test** then appears beside it.
+- **Run test** appears beside each criterion that has a manual test.
+
+**Add a test**, at the top of the panel, offers the same suggested tests all at once, and also lets you write a new test, link an existing one or explore freely.
 
 - Add a criterion by typing it into **Add an acceptance criterion** and pressing ++enter++.
 - Remove one with the bin icon. Removing or rewording a criterion is recorded, and any result that proved the old wording is marked **stale** until it is run again.
@@ -40,8 +54,8 @@ Made a mistake? ++ctrl+z++ straight after removing, moving or adding a step puts
 
 1. Click **Run** on the test.
 2. Check the environment and build. Results only count for the build and environment you record.
-3. Mark each step: ++p++ passed, ++f++ failed, ++b++ blocked, ++s++ skipped. Add what actually happened in **Actual result** when a step fails.
-4. Click **Save run** (or press ++ctrl+enter++). The overall outcome is worked out from the steps.
+3. Mark each step: ++p++ passed, ++f++ failed, ++b++ blocked, ++s++ skipped. Add what actually happened in **What happened**.
+4. Click **Save result** (or press ++ctrl+enter++). The overall outcome is worked out from the steps.
 
 Recorded runs are never edited. If you recorded the wrong build or environment, correct the run: {{ quality }} records a correction that replaces the original in reports, and keeps both in the history.
 

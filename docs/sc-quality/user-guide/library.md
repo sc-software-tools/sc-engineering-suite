@@ -1,6 +1,6 @@
 ---
 title: Library and reviews
-description: "The {{ quality }} test library. Collections, folders, search, health flags, versions with a word-by-word diff, tags, retiring tests, automated tests and test reviews."
+description: "The {{ quality }} test library. Folders, ready-made lists, search, health flags, versions with a word-by-word diff, tags, retiring tests, automated tests and test reviews."
 ---
 
 # Library and reviews
@@ -8,16 +8,17 @@ description: "The {{ quality }} test library. Collections, folders, search, heal
 The **Library** holds maintained tests: manual tests, automated tests registered by your CI, and exploratory sessions that were promoted. One-off exploratory records stay out of it unless you promote them.
 
 <figure markdown>
-![The Library with collections on the left (All library tests, Automated, Manual, Recently updated, Recently failed, Needs maintenance, Possible duplicates, Unfiled, One-off records, Retired), folders per project, and the tests as a full-width table with their project, folder, kind, version, last result, runs and health. Synthetic demo data.](../../assets/img/sc-quality/library.png)
-<figcaption>The Library: collections, folders and the test table. Synthetic data.</figcaption>
+![The Library with ready-made lists and folders per project on the left, and the tests as a full-width table with their project, folder, kind, version, last result, runs and health. Synthetic demo data.](../../assets/img/sc-quality/library.png)
+<figcaption>The Library: folders and the test table. Synthetic data.</figcaption>
 </figure>
 
 ## Finding tests
 
-- **Collections** on the left are ready-made views: all tests, automated, manual, recently updated, recently failed, needs maintenance, possible duplicates, unfiled, one-off records and retired.
-- **Folders** are per project. Testers organise folders; viewers can browse them.
-- **Search and filters** cover title or test id, kind, library state, health, tag and sort order. Search runs on the server, so it stays quick in large libraries. **Save filter** keeps a filter for later.
-- **Suggested organisation** proposes folders for unfiled tests. Nothing moves until you apply the suggestions you want.
+- **The library belongs to the project.** Every board in a Jira project shares it. Inside a project you see that project's tests; choose another project, or **All my projects**, at the top of the left pane.
+- **Folders** usually follow the areas or components of your product. Testers organise folders; viewers can browse them.
+- **Ready-made lists** open under All library tests: automated, manual, recently updated, recently failed, needs maintenance, possible duplicates, unfiled, one-off records and retired.
+- **Search and filters** cover title or test id, test type, library state, health, tag and sort order. Search ignores capitals and finds part words in any order: `card exp` finds "Expired card is rejected". **Save filter** keeps a filter for later.
+- **Suggest folders** groups tests that are not in a folder yet: by the epic of the stories they are linked to, by titles that start the same way ("Checkout: pay by card"), by an area tag such as `area:checkout`, or by the suite or folder they came from. A group needs at least two tests. Nothing moves until you accept it.
 
 ## Organising tests
 
@@ -29,11 +30,11 @@ The **Library** holds maintained tests: manual tests, automated tests registered
 - Press ++m++, or choose **Move to folder**. The dialog lists the folders of the test's project and can create a new one in place.
 - Right-click a folder to rename, move or add to it.
 
-A test can only go into a folder of its own project. When a target is not allowed, the screen says why. **Unfiled** takes a test out of its folder. ++esc++ cancels a drag, and **Undo** reverses a move.
+A test and its results belong to one project, so it can only go into a folder there. To use it somewhere else, choose **Move to folder**, then **Copy to another project**: up to 25 manual tests at a time, with their steps and tags. The originals stay, with their results. **Unfiled** takes a test out of its folder. ++esc++ cancels a drag, and **Undo** reverses a move.
 
 Drag a folder to put it inside another, or to change its order. The folder's menu does the same from the keyboard.
 
-**Tag** several tests at once, with undo. **Retire** several at once if you are a lead; it asks for a reason.
+**Tag** several tests at once, with undo. Pick from the tags in use, or create a new one. If it looks like a slip for an existing tag, {{ quality }} asks whether you meant that one. **Retire** several at once if you are a lead; it asks for a reason.
 
 With no test open, the list uses the whole width. Opening a test shows it beside the list. You can resize or hide the panes, and your choice is remembered.
 
@@ -47,7 +48,7 @@ With no test open, the list uses the whole width. Opening a test shows it beside
 | Unlinked | Not linked to any story |
 | Flaky | Results flip between passed and failed on the same version and environment |
 
-**Library health** gives the counts for each flag across the projects you can see.
+**Library health** suggests things to tidy up: duplicates, tests nobody has run or updated, and tests worth automating. It opens on your project and only ever looks at projects you can see.
 
 ## A test and its versions
 
@@ -65,4 +66,14 @@ To suggest a change, choose **Propose a change**. {{ quality }} writes the step 
 
 ## Reviews
 
-On a test, **Ask for a review** sends it to a named colleague who can see that project. They approve it or ask for changes, with a note. Reviews are advice: they never block running, editing or reporting. Your inbox is the **Reviews** page. An administrator can switch review requests off; history stays, and open requests can still be answered.
+On a test, **Ask for a review** sends it to a colleague who can see that project. To ask about many at once, tick them in the Library, then choose **Change selected**, **Ask for a review**.
+
+The reviewer finds them under **My work, To review**. They approve, or ask for changes with a note, one at a time or several together. If they open the test itself, the button there says **Answer the review**.
+
+The test's **Reviews** tab keeps the whole conversation: who asked, who answered, and every note. The Library and reports show where each test stands: not reviewed, in review, reviewed, changes asked for, or changed since review.
+
+Reviews are advice. They never stop a test being run, and never change a result or a report's status. An administrator can switch review requests off; history stays, and open requests can still be answered.
+
+## Changing many tests at once
+
+Tick tests in the Library and choose **Change selected**: move them to a folder, add or remove a tag, ask for a review, copy them to another project, or retire them (leads only). You see what will happen before anything is saved.

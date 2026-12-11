@@ -12,11 +12,13 @@ description: "{{ quality }} Home, Work items and My dashboard. Scopes, testing s
 
 Choose a scope at the top (for example a sprint or a release). Home shows:
 
-- the report status with a plain summary and the reasons behind it, and when it was calculated;
+- the report status and one sentence on what is outstanding, with **How this is worked out** for the full detail;
 - key numbers: work items in scope, pass rate, acceptance criteria covered, open defects and decisions waiting;
 - testing-status counts you can click through to Work items;
 - **Needs attention**: the most urgent items;
 - the top failures in this scope, open regression runs and recent activity.
+
+Everyone sees the same Home page. **My dashboard** is the one you arrange yourself. Inside a Jira project, the lists of sprints, releases and epics show that project's own; **Show other projects** adds the rest.
 
 **Save current view** keeps the scope and filters for later. A short guided tour, chosen by role, is offered on Home for new users.
 

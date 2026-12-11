@@ -14,17 +14,19 @@ Your settings apply only to you and follow you between devices. Open **Settings,
 <figcaption>Personal settings. Synthetic data.</figcaption>
 </figure>
 
-- **Theme**: system, light, dark or OLED dark.
+- **Theme**: match Jira, light, dark or OLED dark. **Match Jira** follows the light or dark setting in your Jira, and changes with it.
 - **Accent colour**: six built in, or your own. A custom colour is checked for readable contrast (WCAG AA) before it can be used.
 - **Presets**: Calm, Focus, Review and Night shift set several options at once.
-- **Density** (compact, comfortable, spacious) and **motion**, including a setting that respects reduced motion.
+- **Density** (compact, comfortable, spacious) and **motion**, where **Follow system** respects your computer's reduced motion setting.
 - **Start page**, for example Home, Work items or My dashboard.
 
 Agent keys, for the command line and AI assistants, are not part of the first release; **Settings, Agent access** appears when they are. See [API, CLI and MCP](../api/index.md).
 
 ## Achievements and leaderboards
 
-**Achievements** and **Contributions** are optional and private by default.
+**Achievements** and **Contributions** are optional and private by default. Once you turn them on, your icon, title and level stay at the bottom of the menu on every screen, with a bar showing how far it is to the next level. Choose it to open your card. Only you see it there.
+
+On the **Profile** tab of **Achievements** you choose an icon, a frame, a banner and a tagline. Frames and banners unlock as you go. Some frames move for a few seconds, then stop. Point at one, or move to it with the keyboard, to see it move again, even before you unlock it. Frames stay still if motion is reduced in your computer's settings or in **Appearance**.
 
 - Leaderboards are off unless an administrator turns them on for a team or the organisation, and even then you appear only if you opt in.
 - They count meaningful quality work (for example a written review or a confirmed defect), with daily caps, never raw test counts or pass rates.
