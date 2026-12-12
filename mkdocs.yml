@@ -107,7 +107,7 @@ nav:
       - index.md
       - Getting help: support/index.md
       - Security overview: security/index.md
-      - Privacy policy (draft): privacy/index.md
+      - Privacy policy: privacy/index.md
       - Accessibility: accessibility/index.md
       - Roadmap: roadmap/index.md
   - "{{ quality }}":
@@ -157,8 +157,8 @@ nav:
       - Troubleshooting: sc-quality/troubleshooting.md
       - Known limitations: sc-quality/limitations.md
       - Security and data handling: sc-quality/security.md
-      - Privacy policy (draft): sc-quality/privacy.md
-      - Data processing agreement (draft): sc-quality/dpa.md
+      - Privacy policy: sc-quality/privacy.md
+      - Data processing agreement: sc-quality/dpa.md
       - Release notes: sc-quality/changelog.md
       - Support: sc-quality/support.md
       - Support policy: sc-quality/sla.md
