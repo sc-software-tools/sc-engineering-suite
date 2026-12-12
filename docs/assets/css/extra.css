@@ -116,3 +116,39 @@
 /* Light mode: content boxes stay white so text keeps full contrast on the tinted page. */
 [data-app] [data-md-color-scheme="default"] .md-typeset :is(.admonition, details, .grid.cards > ul > li, table:not([class])) { background-color: #ffffff; }
 [data-app] [data-md-color-scheme="default"] .md-typeset .grid.cards > ul > li[data-card-app] { background-color: #ffffff; }
+/* ---- Fluid sizing and phones (owner request, 12 Dec 2026) ----------------------------------------------------------
+   The whole site scales smoothly with the screen: the theme sizes everything from the root font size, so it grows from
+   phones to large monitors without steps. On phones: 48px menu rows, finger-sized controls, and tables shown as cards. */
+html { font-size: clamp(118%, 106% + 0.55vw, 140%); }
+@media screen and (max-width: 76.1875em) {
+  .md-nav__link { min-height: 48px; display: flex; align-items: center; margin-top: 0; padding-block: 6px; font-size: .8rem; }
+  .md-nav__title { min-height: 56px; display: flex; align-items: center; }
+  .md-header__button { min-width: 48px; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
+  .md-search__options .md-search__icon { min-width: 44px; min-height: 44px; }
+  .md-top { padding: .7rem 1rem; font-size: .75rem; }
+}
+@media screen and (max-width: 44.9375em) {
+  .md-typeset { font-size: .82rem; line-height: 1.65; }
+  .md-typeset p > a, .md-typeset li > a, .md-typeset strong > a { padding-block: .35rem; }
+  .md-path__link { display: inline-flex; align-items: center; min-height: 44px; }
+  .md-typeset .headerlink { display: none; }
+  /* Tables as cards: each row a card, each cell shows its column name (added by extra.js). */
+  .md-typeset .md-typeset__scrollwrap { overflow: visible; }
+  .md-typeset .md-typeset__table { display: block; padding: 0; }
+  .md-typeset table:not([class]) { display: block; border: 0; background: transparent; box-shadow: none; font-size: .8rem; }
+  .md-typeset table:not([class]) thead { display: none; }
+  .md-typeset table:not([class]) tbody, .md-typeset table:not([class]) tr { display: block; }
+  .md-typeset table:not([class]) tr { margin: 0 0 .7rem; padding: .7rem .85rem; border-radius: 14px;
+    border: 1px solid var(--md-default-fg-color--lightest); background: color-mix(in srgb, var(--md-default-bg-color) 85%, #ffffff 4%); }
+  .md-typeset table:not([class]) td { display: grid; grid-template-columns: minmax(6.5em, 34%) 1fr; gap: .6rem; padding: .35rem 0;
+    border: 0; font-size: .8rem; }
+  .md-typeset table:not([class]) td::before { content: attr(data-label); font-weight: 700; color: var(--md-default-fg-color--light); }
+  .md-typeset table:not([class]) td:not([data-label])::before, .md-typeset table:not([class]) td[data-label=""]::before { display: none; }
+  .md-typeset table:not([class]) td:not([data-label]), .md-typeset table:not([class]) td[data-label=""] { grid-template-columns: 1fr; }
+  .md-typeset table:not([class]) td a { display: inline-flex; align-items: center; min-height: 40px; }
+  .md-typeset table:not([class]) td:first-child { font-weight: 700; font-size: .85rem; }
+}
+/* The SC Software family bar sits in the theme's announcement slot: no extra padding or colour around it. */
+.md-banner { padding: 0; background: transparent; color: inherit; overflow: visible; }
+.md-banner__inner { margin: 0; max-width: none; padding: 0; font-size: inherit; }
+.sc-family a { text-decoration: none !important; }

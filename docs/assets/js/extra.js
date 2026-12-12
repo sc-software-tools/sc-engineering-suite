@@ -64,3 +64,17 @@ document$.subscribe(function () {
   setIcon();
   if (window.document$) document$.subscribe(setIcon);
 })();
+
+// Phones show tables as cards: each cell carries its column name so it can be shown beside the value.
+(function () {
+  function label() {
+    document.querySelectorAll('.md-typeset table:not([class])').forEach(function (t) {
+      var heads = [].map.call(t.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+      t.querySelectorAll('tbody tr').forEach(function (tr) {
+        [].forEach.call(tr.children, function (td, i) { if (heads[i] && !td.hasAttribute('data-label')) td.setAttribute('data-label', heads[i]); });
+      });
+    });
+  }
+  label();
+  if (window.document$) document$.subscribe(label);
+})();
