@@ -120,9 +120,10 @@ You can ask to access, correct or delete personal data. Because your organisatio
 
 ## 10. Our websites
 
-This section covers scsoftwarehq.com, apps.scsoftwarehq.com, games.scsoftwarehq.com and docs.scsoftwarehq.com.
+This section covers scsoftwarehq.com, apps.scsoftwarehq.com, games.scsoftwarehq.com and docs.scsoftwarehq.com. An overview of all of SC Software's websites and products is at [scsoftwarehq.com/privacy](https://scsoftwarehq.com/privacy/).
 
-- **Visitor statistics.** We count visits with Cloudflare Web Analytics so we know which pages are read. It sets no cookies, does not use your device's local storage, does not fingerprint your browser and does not follow you across sites. For each page view it records the page address, the referring page, the browser and operating system type, the country worked out from your connection, and page loading times. Cloudflare does not keep your IP address for this. We see only totals, never individual visitors. You can block it with any content blocker and the sites work the same.
+- **Visitor statistics.** We count visits with Cloudflare Web Analytics so we know which pages are read (apps.scsoftwarehq.com also uses GoatCounter, which works the same way). It sets no cookies, does not use your device's local storage, does not fingerprint your browser and does not follow you across sites. For each page view it records the page address, the referring page, the browser and operating system type, the country worked out from your connection, and page loading times. Cloudflare does not keep your IP address for this. We see only totals, never individual visitors. You can block it with any content blocker and the sites work the same.
+- **Videos.** Trailers and demos on our sites play in YouTube's privacy-enhanced player (youtube-nocookie.com), which loads only when you press play. Google then processes the viewing under its own privacy policy.
 - **Hosting.** Our hosting provider, GitHub, Inc., serves the sites and, like any web host, records technical connection details such as IP addresses to deliver and protect them. Our domain's address records are run by Cloudflare, Inc.
 - **No cookies, no advertising.** None of our websites sets cookies, shows advertising or loads tracking from advertising networks, so there is no cookie banner.
 - **Links out.** Links to Google Play, the Microsoft Store, the Snap Store, Gumroad, Atlassian, YouTube and other services take you to sites with their own privacy policies.
