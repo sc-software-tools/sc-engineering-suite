@@ -1,14 +1,13 @@
 ---
 title: "{{ quality }} release notes"
-description: "{{ quality }} release notes. No public release yet; these notes summarise development so far, newest first."
+description: "{{ quality }} release notes, newest first."
 ---
 
 # Release notes
 
-!!! note "No public release yet"
-    {{ quality }} has not been released. These notes summarise development so far, newest first. Numbered releases will be listed here once the app is on the Atlassian Marketplace.
+What changed in {{ quality }}, newest first.
 
-## December 2026: access checks, speed and the first release build
+## December 2026: access checks, speed and the first release
 
 - **Access checks**: opening a screen always waits for the current answer from the server, which includes a fresh Jira permission check. Content is never shown from memory first. An **Updating** mark shows when content on screen is being refreshed.
 - **Speed**: the app downloads less than half as much before its first screen; other screens load when you open them.

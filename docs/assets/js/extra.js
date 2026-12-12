@@ -49,3 +49,18 @@ document$.subscribe(function () {
   hero();
   if (window.document$) document$.subscribe(hero);
 })();
+
+// The browser tab shows the icon of the app whose section you are in; the suite icon everywhere else.
+(function () {
+  var tabIcons = { quality: 'assets/img/sc-quality/icon.svg', deliverylens: 'assets/img/delivery-insight-icon.svg',
+                   releaseready: 'assets/img/release-readiness-icon.svg', auditbinder: 'assets/img/audit-evidence-icon.svg' };
+  function setIcon() {
+    var link = document.querySelector('link[rel="icon"]'); if (!link) return;
+    if (!link.dataset.suite) link.dataset.suite = link.href;
+    var root = link.dataset.suite.replace(/favicon\.svg.*$/, '');
+    var app = document.documentElement.getAttribute('data-app');
+    link.href = tabIcons[app] ? root + tabIcons[app] : link.dataset.suite;
+  }
+  setIcon();
+  if (window.document$) document$.subscribe(setIcon);
+})();

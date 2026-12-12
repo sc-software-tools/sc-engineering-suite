@@ -6,7 +6,7 @@ description: "{{ quality }} support hours, how to contact support, first respons
 
 This page sets out the support {{ company }} provides for its apps on Jira Cloud, starting with {{ quality }}. The same policy applies to every app.
 
-**Last updated:** 9 December 2026 (draft, takes effect on Marketplace listing).
+**Effective:** 12 December 2026.
 
 ## Support hours
 

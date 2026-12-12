@@ -2,7 +2,8 @@
 
 Checks every href and src in every HTML page:
 - internal links: the target file exists and, for #fragments, the id exists in the target page;
-- third-party resources: fails if any script, stylesheet, image or font is loaded from another host
+- third-party resources: fails if any script, stylesheet, image or font is loaded from another host, except the one
+  disclosed in the privacy policy (section 10): Cloudflare Web Analytics' cookieless beacon
   (the privacy policy says the site loads nothing from third parties);
 - external links: with --external, each unique URL is requested once (HEAD, then GET) and reported.
 
@@ -42,7 +43,9 @@ def target_file(base, path):
 
 for page, parser in pages.items():
     for r in parser.resources:
-        if re.match(r'^(https?:)?//', r): errors.append(f'{page}: third-party resource {r}')
+        if r == 'https://static.cloudflareinsights.com/beacon.min.js': continue   # disclosed analytics beacon
+        if re.match(r'^(https?:)?//', r):
+            errors.append(f'{page}: third-party resource {r}')
         elif not r.startswith('data:') and not os.path.exists(target_file(page, r.split('#')[0].split('?')[0])):
             errors.append(f'{page}: missing resource {r}')
     for h in parser.links:

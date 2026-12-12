@@ -30,7 +30,7 @@ How {{ company }} approaches security across its apps for Jira Cloud, and how to
 
 ## This website
 
-This site is static documentation hosted on GitHub Pages. It has no sign-in, no forms, no cookies, no analytics and no third-party scripts or fonts. Search runs in your browser from an index on this site. The site holds documentation only, and no source code for the apps.
+This site has no sign-in, no forms and no cookies, and it is served only over HTTPS. Search runs in your browser from an index on this site. The only script from outside is Cloudflare Web Analytics, which counts page views without cookies or personal data (see the [privacy policy](../privacy/index.md#10-our-websites)). The site holds documentation only, and no source code for the apps.
 
 ## Reporting a security issue
 

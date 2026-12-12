@@ -7,9 +7,6 @@ description: "{{ auditpack }} for Jira Cloud. Sealed evidence packs from Jira hi
 
 Sealed evidence packs from Jira that show what is missing, not just what exists.
 
-!!! note "Not yet on the Atlassian Marketplace"
-    This app is built and tested inside Jira Cloud on a development site and is not yet available.
-
 <figure markdown>
 ![An evidence pack for a release: 68% of required evidence found, the result Evidence missing, 15 gaps, 8 issues and Seal verified, with the list of missing evidence per issue and section, and Record exception beside each. Synthetic demo data.](../assets/img/audit-evidence/pack.png)
 <figcaption>An evidence pack: gaps first, with the seal checked. Synthetic data.</figcaption>

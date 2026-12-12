@@ -14,7 +14,7 @@ These pages answer most questions:
 - [Troubleshooting](troubleshooting.md)
 - [User guide](user-guide/index.md) and [administrator guide](admin-guide/index.md)
 - [Connecting automated tests](automation/index.md) and [uploads, spool and retries](automation/uploads.md)
-- [Security and data handling](security.md) and the draft [privacy policy](../privacy/index.md)
+- [Security and data handling](security.md) and the [privacy policy](../privacy/index.md)
 
 ## What to include
 

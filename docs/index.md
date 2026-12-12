@@ -10,7 +10,7 @@ hide:
 
 Focused Jira apps that run on Atlassian and keep your data there. Made by {{ company }}.
 
-The suite is a family of four apps for engineering teams who already plan and track their work in Jira Cloud. Each app runs on Atlassian Forge, follows the permissions you have already set in Jira, and keeps its data in your Atlassian site. None of the apps is on the Atlassian Marketplace yet: this site describes them as they are built and tested today.
+The suite is a family of four apps for engineering teams who already plan and track their work in Jira Cloud. Each app runs on Atlassian Forge, follows the permissions you have already set in Jira, and keeps its data in your Atlassian site.
 
 <div class="grid cards" markdown>
 

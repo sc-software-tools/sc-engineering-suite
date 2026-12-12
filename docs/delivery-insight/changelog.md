@@ -1,13 +1,9 @@
 ---
 title: "{{ flow }} release notes"
-description: "{{ flow }} release notes. No public release yet; what the first release contains."
+description: "{{ flow }} release notes. What each release contains."
 ---
 
 # Release notes
-
-!!! note "No public release yet"
-    {{ flow }} is not yet on the Atlassian Marketplace. Numbered releases will be listed here once it is.
-
 
 ## First release
 

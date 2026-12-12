@@ -1,13 +1,9 @@
 ---
 title: "{{ releaseready }} release notes"
-description: "{{ releaseready }} release notes. No public release yet; what the first release contains."
+description: "{{ releaseready }} release notes. What each release contains."
 ---
 
 # Release notes
-
-!!! note "No public release yet"
-    {{ releaseready }} is not yet on the Atlassian Marketplace. Numbered releases will be listed here once it is.
-
 
 ## First release
 

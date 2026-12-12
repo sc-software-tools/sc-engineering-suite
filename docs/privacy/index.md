@@ -1,14 +1,11 @@
 ---
-title: Privacy policy (draft)
-description: "Draft privacy policy for {{ company }}'s apps for Jira Cloud. What each app stores in your Atlassian site, who can see it, retention, uninstalling, and what {{ company }} receives directly."
+title: Privacy policy
+description: "Privacy policy for {{ company }}'s apps for Jira Cloud. What each app stores in your Atlassian site, who can see it, retention, uninstalling, and what {{ company }} receives directly."
 ---
 
 # Privacy policy for {{ company }}'s apps for Jira Cloud
 
-!!! warning "Draft, not yet in effect"
-    This is a draft. It takes effect when the first app is listed on the Atlassian Marketplace, and it may change before then. The date of the final version will be shown here.
-
-**Last updated:** 10 December 2026 (draft)
+**Effective:** 12 December 2026
 
 ## 1. Who we are
 
@@ -27,7 +24,7 @@ This policy covers {{ company }}'s apps for Atlassian Jira Cloud (and, where an 
 - **{{ releaseready }}** (release readiness);
 - **{{ auditpack }}** (audit evidence);
 
-together "the apps". It also covers what you send us when you ask for support, and this documentation website. It does not cover Jira, Confluence or any other Atlassian product; Atlassian's privacy policy covers those.
+together "the apps". It also covers what you send us when you ask for support, and our websites: scsoftwarehq.com, apps.scsoftwarehq.com, games.scsoftwarehq.com and this documentation site, docs.scsoftwarehq.com. It does not cover Jira, Confluence or any other Atlassian product; Atlassian's privacy policy covers those.
 
 ## 3. The short version
 
@@ -39,7 +36,7 @@ together "the apps". It also covers what you send us when you ask for support, a
 
 ## 4. Our role
 
-For data your organisation puts into or creates with the apps, your organisation is the **controller** and {{ company }} is a **processor** acting on your instructions. Atlassian hosts the apps' storage as part of your Atlassian Cloud site. A [data processing agreement](../sc-quality/dpa.md) is available (draft).
+For data your organisation puts into or creates with the apps, your organisation is the **controller** and {{ company }} is a **processor** acting on your instructions. Atlassian hosts the apps' storage as part of your Atlassian Cloud site. A [data processing agreement](../sc-quality/dpa.md) is available.
 
 For support messages and the licensing and contact details Atlassian shares with us (section 9), {{ company }} is the **controller**.
 
@@ -121,9 +118,15 @@ You can ask to access, correct or delete personal data. Because your organisatio
 - **From Atlassian.** For apps sold through the Atlassian Marketplace, Atlassian shares licensing details with us, which can include the customer's organisation and the names and email addresses of its technical and billing contacts. We use them only to manage licences, provide support and meet legal and tax duties.
 - We do not run marketing email lists.
 
-## 10. Our documentation website
+## 10. Our websites
 
-The documentation site is hosted on GitHub Pages. It sets no cookies and uses no analytics or third-party scripts. GitHub, as the host, may log technical information such as IP addresses to run and secure the service.
+This section covers scsoftwarehq.com, apps.scsoftwarehq.com, games.scsoftwarehq.com and docs.scsoftwarehq.com.
+
+- **Visitor statistics.** We count visits with Cloudflare Web Analytics so we know which pages are read. It sets no cookies, does not use your device's local storage, does not fingerprint your browser and does not follow you across sites. For each page view it records the page address, the referring page, the browser and operating system type, the country worked out from your connection, and page loading times. Cloudflare does not keep your IP address for this. We see only totals, never individual visitors. You can block it with any content blocker and the sites work the same.
+- **Hosting.** Our hosting provider, GitHub, Inc., serves the sites and, like any web host, records technical connection details such as IP addresses to deliver and protect them. Our domain's address records are run by Cloudflare, Inc.
+- **No cookies, no advertising.** None of our websites sets cookies, shows advertising or loads tracking from advertising networks, so there is no cookie banner.
+- **Links out.** Links to Google Play, the Microsoft Store, the Snap Store, Gumroad, Atlassian, YouTube and other services take you to sites with their own privacy policies.
+- **Why.** We count visits to understand which pages are useful and to keep the sites working well. This is our legitimate interest, and because no individual is identified there is nothing to opt out of.
 
 ## 11. Security
 

@@ -5,9 +5,6 @@ description: "Requirements, installing {{ flow }} in Jira Cloud, the scopes it a
 
 # Installation and onboarding
 
-!!! note "Not yet available"
-    The app cannot be installed from the Atlassian Marketplace yet. This page describes how installation works today.
-
 ## Requirements
 
 - Jira Cloud. The app is an Atlassian Forge app; it does not run on Jira Data Center or Server.
@@ -16,7 +13,7 @@ description: "Requirements, installing {{ flow }} in Jira Cloud, the scopes it a
 
 ## Install
 
-1. As a site administrator, install the app from its Marketplace listing, once it is live, and accept its permissions:
+1. As a site administrator, install the app from its Marketplace listing, and accept its permissions:
 
     | Scope | Why |
     | --- | --- |

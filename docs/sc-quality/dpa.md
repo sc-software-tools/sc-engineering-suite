@@ -1,11 +1,10 @@
 ---
-title: "{{ quality }} data processing agreement (draft)"
-description: "Draft data processing agreement for {{ quality }} for Jira Cloud: roles, the data processed, Atlassian as the hosting sub-processor, security, breaches, deletion and transfers."
+title: "{{ quality }} data processing agreement"
+description: "Data processing agreement for {{ quality }} for Jira Cloud: roles, the data processed, Atlassian as the hosting sub-processor, security, breaches, deletion and transfers."
 ---
 # Data processing agreement
 
-!!! warning "Draft, effective on Marketplace listing"
-    This is a draft. It takes effect when {{ quality }} is listed on the Atlassian Marketplace and forms part of the terms under which your organisation uses the app. It may change before then. The date of the final version will be shown at the top of this page.
+**Effective:** 12 December 2026. This agreement forms part of the terms under which your organisation uses {{ quality }}.
 
 
 ## 1. Parties and roles

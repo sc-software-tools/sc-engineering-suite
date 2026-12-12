@@ -7,8 +7,8 @@ description: "How automated test results reach {{ quality }}. Upload tokens, sc-
 
 Automated tests from CI appear in {{ quality }} on their own: nobody types them in. Your pipeline sends results to your site's upload address with an upload token, and each automated test appears in the **Library** with readable steps (where the framework provides them), its source file and its history.
 
-!!! note "Client tools not yet on public registries"
-    The `scq` command line, the reporters and the plugins are built and tested, and will be published to npm (and PyPI and Maven Central for the Python and Java plugins) before {{ quality }} is listed. The names shown here, such as `@sc-quality/cli`, are the planned package names. Every command on these pages was run against a local {{ quality }} build on 8 December 2026.
+!!! tip "Getting the client tools"
+    The `scq` command line, the reporters and the plugins are provided by {{ company }}. If your package manager cannot find a package named on these pages, email **{{ support_email }}** and we will send you the package and set you up.
 
 ## Set up in four steps
 

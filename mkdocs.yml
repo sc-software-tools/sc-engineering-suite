@@ -8,8 +8,9 @@ strict: true
 
 theme:
   name: material
+  custom_dir: overrides
   language: en
-  # No Google Fonts: the site loads nothing from third parties (privacy policy, section 10).
+  # No Google Fonts: the only outside script is the cookieless analytics beacon (privacy policy, section 10).
   font: false
   logo: assets/img/sc-engineering-mark-512.png
   favicon: favicon.svg

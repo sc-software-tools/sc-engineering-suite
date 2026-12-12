@@ -1,32 +1,24 @@
 ---
 title: Roadmap
-description: "Where each {{ suite }} app stands today, and what happens before each is listed on the Atlassian Marketplace. No dates are published."
+description: "What each {{ suite }} app is for and where it is heading. No dates are published."
 ---
 
 # Roadmap
 
-All four apps are built and tested, and none is on the Atlassian Marketplace yet. This page gives the picture at a high level. We do not publish dates.
+The four apps in the suite, and where each is heading. We do not publish dates: changes arrive in each app's release notes.
 
-| App | What it is for | Status |
-| --- | --- | --- |
-| [{{ quality }}](../sc-quality/index.md) | Test management and quality engineering | Built and tested inside Jira on a development site. Preparing for the Marketplace |
-| [{{ flow }}](../delivery-insight/index.md) | Engineering delivery intelligence | Built and tested inside Jira on a development site. Preparing for the Marketplace |
-| [{{ releaseready }}](../release-readiness/index.md) | Production release readiness | Built and tested inside Jira on a development site. Preparing for the Marketplace |
-| [{{ auditpack }}](../audit-evidence/index.md) | Engineering evidence and audit preparation | Built and tested inside Jira on a development site. Preparing for the Marketplace |
+| App | What it is for |
+| --- | --- |
+| [{{ quality }}](../sc-quality/index.md) | Test management and quality engineering on the Jira story |
+| [{{ flow }}](../delivery-insight/index.md) | Explainable, team-level delivery insight from Jira history |
+| [{{ releaseready }}](../release-readiness/index.md) | A clear go or no-go for every Jira release |
+| [{{ auditpack }}](../audit-evidence/index.md) | Sealed evidence packs for audits and reviews |
 
-## Before {{ quality }} is listed
+## What we are working on
 
-- Publishing the client tools (the `scq` command line, the Playwright reporter and the other integrations) to public package registries.
-- Turning on Atlassian licensing for the production app. The read-only behaviour for a lapsed subscription is built and tested.
-- Room for very high CI volumes: the archive keeps small and medium sites well inside the storage limit; the heaviest CI users still reach it in months.
-- A dedicated support and security email address, and the final privacy policy and data processing agreement.
-- The Marketplace listing itself.
+- **{{ quality }}:** more room for very high CI volumes, so the busiest pipelines stay well inside storage limits for longer.
+- **All four apps:** pictures and examples taken inside real Jira sites, and closer links between the apps where they share information, such as {{ releaseready }} reading {{ quality }}'s testing summary.
 
-## Before the other three apps are listed
+## Tell us what you need
 
-- Turning on Atlassian licensing for the production apps, as for {{ quality }}; the read-only behaviour is built.
-- Marketplace listings and screenshots taken inside Jira.
-
-## How we will announce availability
-
-When an app is listed on the Atlassian Marketplace, its page on this site will link to the listing and its status will change. Until then every app on this site is described as not yet available.
+Requests shape what comes next. Email **{{ support_email }}** with what you are trying to do; we read every message.

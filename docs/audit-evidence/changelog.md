@@ -1,13 +1,9 @@
 ---
 title: "{{ auditpack }} release notes"
-description: "{{ auditpack }} release notes. No public release yet; what the first release contains."
+description: "{{ auditpack }} release notes. What each release contains."
 ---
 
 # Release notes
-
-!!! note "No public release yet"
-    {{ auditpack }} is not yet on the Atlassian Marketplace. Numbered releases will be listed here once it is.
-
 
 ## First release
 

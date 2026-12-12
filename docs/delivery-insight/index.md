@@ -7,9 +7,6 @@ description: "{{ flow }} for Jira Cloud. Explainable, team-level flow figures an
 
 Explainable flow figures and improvement advice from your Jira history. Team level only.
 
-!!! note "Not yet on the Atlassian Marketplace"
-    This app is built and tested inside Jira Cloud on a development site and is not yet available.
-
 <figure markdown>
 ![The {{ flow }} Overview for a synthetic team: completed issues, cycle time median and 85th percentile, flow efficiency, first-time acceptance and work in progress compared with the previous period, then a high-priority recommendation that "Ready for QA" is the bottleneck, with the rule, threshold and the issues behind it. Synthetic demo data.](../assets/img/delivery-insight/overview.png)
 <figcaption>Overview: key figures against the previous period, and recommendations with their evidence. Synthetic data.</figcaption>

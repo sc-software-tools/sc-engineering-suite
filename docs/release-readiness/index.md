@@ -7,9 +7,6 @@ description: "{{ releaseready }} for Jira Cloud. A clear go or no-go for every J
 
 A clear go or no-go for every Jira release, with a sealed decision record.
 
-!!! note "Not yet on the Atlassian Marketplace"
-    This app is built and tested inside Jira Cloud on a development site and is not yet available.
-
 <figure markdown>
 ![A release page answering "Ready to deploy to production?" with the verdict Not ready, 9 of 10 required criteria satisfied, 1 blocker (business sign-off waiting for approval), and the checklist below with an automatic check that all 8 issues are done. Synthetic demo data.](../assets/img/release-readiness/release.png)
 <figcaption>A release with its verdict, blockers and checklist. Synthetic data.</figcaption>

@@ -7,9 +7,6 @@ description: "{{ quality }} is test management inside Jira Cloud. Test in the st
 
 Test management on the Jira story, with live test completion reports. You test in the story, and the reports work themselves out from what you record.
 
-!!! note "Not yet on the Atlassian Marketplace"
-    {{ quality }} is built and tested inside Jira Cloud and is preparing for the Atlassian Marketplace. It cannot be installed from the Marketplace yet. This documentation describes the app as it is built today; features may change before it is listed.
-
 <figure markdown>
 ![A Jira story open in {{ quality }}: the story description with three acceptance criteria, the {{ quality }} testing panel showing the status Complete, a bar of five passed and one failed result, every criterion passed, and the story's tests below. Synthetic demo data.](../assets/img/sc-quality/story-panel.png)
 <figcaption>Testing on the story: acceptance criteria, coverage, tests and the story's own status. Synthetic data.</figcaption>

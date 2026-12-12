@@ -5,9 +5,6 @@ description: "Requirements, installing {{ quality }} in Jira Cloud, consenting t
 
 # Installation and onboarding
 
-!!! note "Not yet on the Atlassian Marketplace"
-    {{ quality }} cannot be installed from the Marketplace yet. This page describes how installation works today, so you can plan for it.
-
 ## Requirements
 
 - **Jira Cloud.** {{ quality }} is an Atlassian Forge app for Jira Cloud. It does not run on Jira Data Center or Server.
@@ -17,7 +14,7 @@ description: "Requirements, installing {{ quality }} in Jira Cloud, consenting t
 
 ## Install
 
-1. As a site administrator, install {{ quality }} from its Atlassian Marketplace listing, once it is live.
+1. As a site administrator, install {{ quality }} from its Atlassian Marketplace listing.
 2. Review and accept the permissions it asks for. Each one is explained in [permissions and scopes](admin-guide/permissions.md). {{ quality }} reads and writes Jira as the signed-in user, so Jira's own permissions always apply.
 3. Wait about five minutes. {{ quality }} prepares its storage for your site in the background. You can open it from a project's sidebar straight away: the page says about how long is left, you can close it, and it fills in on its own when it is ready.
 4. Open a story and add the **{{ quality }}** panel from the issue's apps menu. Jira keeps the panel on that issue from then on.
