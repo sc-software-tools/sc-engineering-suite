@@ -39,3 +39,23 @@
 /* Accessibility (axe target-size): the theme keeps the active section heading sticky with a wide shadow, which covered
    parts of the links below it while the navigation scrolled. Keep it in the flow instead. */
 .md-nav--lifted > .md-nav__list > .md-nav__item--active > .md-nav__link { position: static; box-shadow: none; }
+/* ---- App flair: each app's section wears that app's own gradient, as in the apps themselves (theme.ts BRANDS).
+   Decoration only: text, links and contrast are unchanged, and it disappears in print and high contrast. */
+[data-app="quality"]      { --flair-a: #22c55e; --flair-b: #0ea5e9; }
+[data-app="deliverylens"] { --flair-a: #14b8a6; --flair-b: #2563eb; }
+[data-app="releaseready"] { --flair-a: #8b5cf6; --flair-b: #d946ef; }
+[data-app="auditbinder"]  { --flair-a: #f59e0b; --flair-b: #ea580c; }
+[data-app] { --flair: linear-gradient(90deg, var(--flair-a), var(--flair-b)); --wash: 14%; }
+[data-app][data-md-color-scheme="slate"], [data-md-color-scheme="slate"] [data-app] { --wash: 20%; }
+/* A thin gradient bar under the header, and the current section's tab underlined in the app's colours. */
+[data-app] .md-header { box-shadow: none; }
+[data-app] .md-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 4px; background: var(--flair); pointer-events: none; }
+[data-app] .md-tabs__item--active .md-tabs__link { position: relative; }
+[data-app] .md-tabs__item--active .md-tabs__link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.35rem; height: 3px; border-radius: 2px; background: var(--flair); }
+/* A soft wash of the two colours across the top corners of the page. */
+[data-app] .md-main { background-image: radial-gradient(900px 300px at 0% 0%, color-mix(in srgb, var(--flair-a) var(--wash), transparent), transparent 70%), radial-gradient(900px 300px at 100% 0%, color-mix(in srgb, var(--flair-b) var(--wash), transparent), transparent 70%); background-repeat: no-repeat; }
+/* The page's first heading gets a short gradient underline, and the site logo glows in the app's colours. */
+[data-app] .md-typeset h1::after { content: ""; display: block; width: 4rem; height: 4px; margin-top: 0.4rem; border-radius: 2px; background: var(--flair); }
+[data-app] .md-header__button.md-logo img { filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--flair-a) 60%, transparent)); }
+@media print { [data-app] .md-header::after, [data-app] .md-typeset h1::after { display: none; } [data-app] .md-main { background-image: none; } }
+@media (forced-colors: active) { [data-app] .md-header::after, [data-app] .md-tabs__item--active .md-tabs__link::after, [data-app] .md-typeset h1::after { display: none; } [data-app] .md-main { background-image: none; } }
