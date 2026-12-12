@@ -59,3 +59,47 @@
 [data-app] .md-header__button.md-logo img { filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--flair-a) 60%, transparent)); }
 @media print { [data-app] .md-header::after, [data-app] .md-typeset h1::after { display: none; } [data-app] .md-main { background-image: none; } }
 @media (forced-colors: active) { [data-app] .md-header::after, [data-app] .md-tabs__item--active .md-tabs__link::after, [data-app] .md-typeset h1::after { display: none; } [data-app] .md-main { background-image: none; } }
+/* ---- Identity, stronger (owner request, 12 Dec 2026) -------------------------------------------------------------
+   Each app's section: its own header gradient, link colour and a banner on its main page. Header colours are the apps'
+   darker accents (theme.ts) so white header text keeps at least 4.5:1. */
+[data-app="quality"]      { --app-ink: #0e7c7b; --app-deep: #064e4d; --app-tint: #5eead4; }
+[data-app="deliverylens"] { --app-ink: #0e7490; --app-deep: #1e3a8a; --app-tint: #7dd3fc; }
+[data-app="releaseready"] { --app-ink: #6d28d9; --app-deep: #4c1d95; --app-tint: #c4b5fd; }
+[data-app="auditbinder"]  { --app-ink: #c2410c; --app-deep: #7c2d12; --app-tint: #fdba74; }
+[data-app="suite"]        { --app-ink: #0e7c7b; --app-deep: #0b3f4c; --app-tint: #7fdde4;
+                            --flair-a: #22c55e; --flair-b: #d946ef; --flair: linear-gradient(90deg, #22c55e, #0ea5e9, #8b5cf6, #f59e0b); --wash: 12%; }
+[data-app]:not([data-app="suite"]) .md-header, [data-app]:not([data-app="suite"]) .md-tabs { background: linear-gradient(90deg, var(--app-deep), var(--app-ink)); }
+[data-app="suite"] .md-header, [data-app="suite"] .md-tabs { background: linear-gradient(90deg, #0e7c7b, #0e7490, #6d28d9, #c2410c); }
+[data-app]:not([data-app="suite"])[data-md-color-scheme="default"], [data-md-color-scheme="default"] [data-app]:not([data-app="suite"]),
+[data-app]:not([data-app="suite"]) { --md-typeset-a-color: var(--app-ink); --md-accent-fg-color: var(--app-ink); }
+[data-app][data-md-color-scheme="slate"] { --md-typeset-a-color: var(--app-tint); --md-accent-fg-color: var(--app-tint); --wash: 30%; }
+[data-app]:not([data-app="suite"]) { --wash: 22%; }
+[data-app] .md-nav__link--active, [data-app] .md-nav__item--active > .md-nav__link { color: var(--md-typeset-a-color); }
+[data-app] .md-sidebar__scrollwrap, [data-app] .md-nav__title { background: transparent !important; box-shadow: none !important; }
+/* The banner on each app's main page and on the home page. */
+.md-typeset .app-hero { display: flex; align-items: center; gap: 1.2rem; margin: 0 0 1.6rem; padding: 1.4rem 1.6rem; border-radius: 16px; color: #fff;
+  background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--flair-b) 55%, transparent), transparent 60%), linear-gradient(120deg, var(--app-deep), var(--app-ink));
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--app-ink) 30%, transparent); }
+[data-app="suite"] .md-typeset .app-hero { background: radial-gradient(80% 120% at 0% 0%, rgba(34,197,94,.45), transparent 60%), radial-gradient(80% 120% at 100% 100%, rgba(245,158,11,.45), transparent 60%), linear-gradient(110deg, #0b3f4c, #0e7490 35%, #6d28d9 70%, #9a3412); }
+.md-typeset .app-hero__icon { width: 72px; height: 72px; flex: none; border-radius: 18px; background: rgba(255,255,255,.14); padding: 8px; border: 0 !important; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.md-typeset .app-hero h1 { color: #fff; margin: 0 0 .3rem; font-weight: 700; }
+.md-typeset .app-hero h1::after { display: none; }
+.md-typeset .app-hero p { margin: 0; color: rgba(255,255,255,.92); font-size: .85rem; }
+.md-typeset .app-hero a { color: #fff; }
+@media screen and (max-width: 44.9375em) { .md-typeset .app-hero { flex-direction: column; align-items: flex-start; padding: 1.1rem; } .md-typeset .app-hero__icon { width: 56px; height: 56px; } }
+/* Home page cards: each app's own colour along the top, and a small lift on hover. */
+[data-card-app="quality"]      { --c-a: #22c55e; --c-b: #0ea5e9; }
+[data-card-app="deliverylens"] { --c-a: #14b8a6; --c-b: #2563eb; }
+[data-card-app="releaseready"] { --c-a: #8b5cf6; --c-b: #d946ef; }
+[data-card-app="auditbinder"]  { --c-a: #f59e0b; --c-b: #ea580c; }
+.md-typeset .grid.cards > ul > li[data-card-app] { position: relative; overflow: hidden; border-top: 0; transition: transform .2s, box-shadow .2s;
+  background-image: linear-gradient(90deg, var(--c-a), var(--c-b)), linear-gradient(160deg, color-mix(in srgb, var(--c-a) 10%, transparent), transparent 60%);
+  background-size: 100% 4px, 100% 100%; background-repeat: no-repeat; }
+.md-typeset .grid.cards > ul > li[data-card-app]:hover { transform: translateY(-2px); box-shadow: 0 8px 24px color-mix(in srgb, var(--c-b) 25%, transparent); }
+.md-typeset .grid.cards > ul > li[data-card-app] img.app-icon { filter: drop-shadow(0 3px 8px color-mix(in srgb, var(--c-a) 55%, transparent)); }
+@media (prefers-reduced-motion: reduce) { .md-typeset .grid.cards > ul > li[data-card-app] { transition: none; } .md-typeset .grid.cards > ul > li[data-card-app]:hover { transform: none; } }
+@media print { .md-typeset .app-hero { background: none; color: inherit; box-shadow: none; } .md-typeset .app-hero h1, .md-typeset .app-hero p { color: inherit; } }
+@media (forced-colors: active) { .md-typeset .app-hero { background: Canvas; color: CanvasText; border: 1px solid CanvasText; } .md-typeset .app-hero h1, .md-typeset .app-hero p { color: CanvasText; } }
+/* No "link to this heading" mark inside the banners, and no plain box behind the sidebar title in app sections. */
+.md-typeset .app-hero .headerlink { display: none; }
+[data-app] .md-sidebar .md-nav__title { background: transparent !important; box-shadow: none !important; }
