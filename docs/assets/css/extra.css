@@ -103,3 +103,16 @@
 /* No "link to this heading" mark inside the banners, and no plain box behind the sidebar title in app sections. */
 .md-typeset .app-hero .headerlink { display: none; }
 [data-app] .md-sidebar .md-nav__title { background: transparent !important; box-shadow: none !important; }
+/* Light and dark both carry the app's identity. The theme sets its colours on <body> by scheme, so these sit on the
+   body too (data-app is on <html>). Light: a pale tint of the app's colours instead of plain white, and a stronger wash. */
+[data-app] [data-md-color-scheme="default"] {
+  --md-default-bg-color: color-mix(in srgb, var(--flair-a) 6%, #ffffff);
+  --md-typeset-a-color: var(--app-ink); --md-accent-fg-color: var(--app-ink); --wash: 34%; }
+[data-app] [data-md-color-scheme="slate"] {
+  --md-default-bg-color: color-mix(in srgb, var(--app-deep) 18%, #1d2028);
+  --md-typeset-a-color: var(--app-tint); --md-accent-fg-color: var(--app-tint); --wash: 30%; }
+[data-app="suite"] [data-md-color-scheme="default"] { --md-default-bg-color: #f7f7fc; --md-typeset-a-color: #0a6a73; --md-accent-fg-color: #0a6a73; --wash: 22%; }
+[data-app="suite"] [data-md-color-scheme="slate"] { --md-default-bg-color: #191b24; --md-typeset-a-color: #7fdde4; --md-accent-fg-color: #7fdde4; --wash: 26%; }
+/* Light mode: content boxes stay white so text keeps full contrast on the tinted page. */
+[data-app] [data-md-color-scheme="default"] .md-typeset :is(.admonition, details, .grid.cards > ul > li, table:not([class])) { background-color: #ffffff; }
+[data-app] [data-md-color-scheme="default"] .md-typeset .grid.cards > ul > li[data-card-app] { background-color: #ffffff; }
