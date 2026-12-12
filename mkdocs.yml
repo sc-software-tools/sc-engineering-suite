@@ -16,26 +16,16 @@ theme:
   icon:
     repo: fontawesome/brands/github
   palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: custom
-      accent: custom
-      toggle:
-        icon: material/weather-night
-        name: Switch to the dark theme
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: custom
-      accent: custom
-      toggle:
-        icon: material/weather-sunny
-        name: Switch to the light theme
+    # One dark scheme, no light/dark toggle (owner decision, 12 Dec 2026). Each app's section and the home page carry
+    # their own colours through assets/css/extra.css.
+    scheme: slate
+    primary: custom
+    accent: custom
   features:
     - navigation.tabs
     - navigation.sections
     - navigation.indexes
     - navigation.top
-    - navigation.footer
     - navigation.path
     - search.suggest
     - search.highlight
