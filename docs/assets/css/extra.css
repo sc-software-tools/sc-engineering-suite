@@ -157,14 +157,18 @@ html { font-size: clamp(118%, 106% + 0.55vw, 140%); }
 .md-search__input { border-radius: 999px; padding-left: 2.6rem; }
 .md-search__output { border-radius: 0 0 18px 18px; overflow: hidden; }
 @media screen and (min-width: 60em) { [data-md-toggle="search"]:checked ~ .md-header .md-search__form { border-radius: 18px 18px 0 0; } }
-/* The colour wash drifts and swells slowly across the top of the page (same colours, moving light). */
-[data-app] .md-main { background-image: radial-gradient(closest-side, color-mix(in srgb, var(--flair-a) var(--wash), transparent), transparent), radial-gradient(closest-side, color-mix(in srgb, var(--flair-b) var(--wash), transparent), transparent);
-  background-size: 900px 420px, 900px 420px; background-position: -300px -160px, calc(100% + 300px) -160px; animation: wash-roam 36s ease-in-out infinite alternate; }
+/* Page-wide living light: a fixed layer behind the whole page in the app's two colours. It drifts, grows and shrinks
+   as you read, instead of sitting only at the top. */
+[data-app] .md-main { background-image: none; }
+[data-app] body::before, body[data-app]::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--flair-a) var(--wash), transparent), transparent), radial-gradient(closest-side, color-mix(in srgb, var(--flair-b) var(--wash), transparent), transparent);
+  background-repeat: no-repeat; background-size: 75vmax 75vmax, 70vmax 70vmax; background-position: -15% -15%, 115% 10%; animation: wash-roam 44s ease-in-out infinite alternate; }
+[data-app] .md-container { position: relative; z-index: 1; }
 @keyframes wash-roam {
-  0%   { background-size: 900px 420px, 900px 420px; background-position: -300px -160px, calc(100% + 300px) -160px; }
-  25%  { background-size: 1300px 560px, 800px 380px; background-position: 30% -120px, 90% 40px; }
-  50%  { background-size: 1000px 460px, 1400px 600px; background-position: 70% 20px, 20% -200px; }
-  75%  { background-size: 1500px 620px, 1000px 440px; background-position: 15% -60px, 100% -40px; }
-  100% { background-size: 1100px 500px, 1200px 520px; background-position: 55% -180px, 40% 60px; }
+  0%   { background-size: 75vmax 75vmax, 70vmax 70vmax; background-position: -15% -15%, 115% 10%; }
+  25%  { background-size: 100vmax 100vmax, 55vmax 55vmax; background-position: 40% 30%, 95% 95%; }
+  50%  { background-size: 60vmax 60vmax, 95vmax 95vmax; background-position: 100% 0%, 10% 60%; }
+  75%  { background-size: 90vmax 90vmax, 65vmax 65vmax; background-position: 20% 100%, 70% -10%; }
+  100% { background-size: 70vmax 70vmax, 100vmax 100vmax; background-position: 80% 60%, 0% 20%; }
 }
-@media (prefers-reduced-motion: reduce) { [data-app] .md-main { animation: none; } }
+@media (prefers-reduced-motion: reduce) { [data-app] body::before, body[data-app]::before { animation: none; } }
