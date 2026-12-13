@@ -157,3 +157,14 @@ html { font-size: clamp(118%, 106% + 0.55vw, 140%); }
 .md-search__input { border-radius: 999px; padding-left: 2.6rem; }
 .md-search__output { border-radius: 0 0 18px 18px; overflow: hidden; }
 @media screen and (min-width: 60em) { [data-md-toggle="search"]:checked ~ .md-header .md-search__form { border-radius: 18px 18px 0 0; } }
+/* The colour wash drifts and swells slowly across the top of the page (same colours, moving light). */
+[data-app] .md-main { background-image: radial-gradient(closest-side, color-mix(in srgb, var(--flair-a) var(--wash), transparent), transparent), radial-gradient(closest-side, color-mix(in srgb, var(--flair-b) var(--wash), transparent), transparent);
+  background-size: 900px 420px, 900px 420px; background-position: -300px -160px, calc(100% + 300px) -160px; animation: wash-roam 36s ease-in-out infinite alternate; }
+@keyframes wash-roam {
+  0%   { background-size: 900px 420px, 900px 420px; background-position: -300px -160px, calc(100% + 300px) -160px; }
+  25%  { background-size: 1300px 560px, 800px 380px; background-position: 30% -120px, 90% 40px; }
+  50%  { background-size: 1000px 460px, 1400px 600px; background-position: 70% 20px, 20% -200px; }
+  75%  { background-size: 1500px 620px, 1000px 440px; background-position: 15% -60px, 100% -40px; }
+  100% { background-size: 1100px 500px, 1200px 520px; background-position: 55% -180px, 40% 60px; }
+}
+@media (prefers-reduced-motion: reduce) { [data-app] .md-main { animation: none; } }
