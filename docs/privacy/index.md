@@ -5,7 +5,7 @@ description: "Privacy policy for {{ company }}'s apps for Jira Cloud. What each 
 
 # Privacy policy for {{ company }}'s apps for Jira Cloud
 
-**Effective:** 12 December 2026
+**Effective:** 14 December 2026
 
 ## 1. Who we are
 
@@ -14,6 +14,7 @@ The apps are made by {{ company }} ("we", "us"), a UK sole trader business.
 - Legal entity: Martin Wright, trading as {{ company }}
 - Contact for privacy questions: **{{ support_email }}**
 - Business address: {{ business_address }}
+<!-- TODO ICO: add the registration line with the ico_number variable here when the real number is set -->
 
 ## 2. What this policy covers
 
@@ -24,19 +25,19 @@ This policy covers {{ company }}'s apps for Atlassian Jira Cloud (and, where an 
 - **{{ releaseready }}** (release readiness);
 - **{{ auditpack }}** (audit evidence);
 
-together "the apps". It also covers what you send us when you ask for support, and our websites: scsoftwarehq.com, apps.scsoftwarehq.com, games.scsoftwarehq.com and this documentation site, docs.scsoftwarehq.com. It does not cover Jira, Confluence or any other Atlassian product; Atlassian's privacy policy covers those.
+together "the apps". It also covers what you send us when you ask for support, and our websites: scsoftwarehq.com, apps.scsoftwarehq.com, games.scsoftwarehq.com, suite.scsoftwarehq.com and this documentation site, docs.scsoftwarehq.com. It does not cover Jira, Confluence or any other Atlassian product; Atlassian's privacy policy covers those.
 
 ## 3. The short version
 
 - The apps are Atlassian Forge apps. Their code runs on Atlassian's platform and their data is kept in the storage Atlassian provides for your site. We run no servers for the apps.
 - The apps make no calls to any service outside Atlassian, and contain no tracking, analytics or advertising.
 - We, {{ company }}, cannot open your site's app data. People on your site see it according to their Jira permissions.
-- The only sub-processor for app data is Atlassian, which hosts it.
+- The only sub-processor for app data is Atlassian, which hosts it. The full list is on the [sub-processors](../subprocessors/index.md) page.
 - We do receive some information directly: what you send us for support, and the licensing and contact details Atlassian shares with app vendors (section 9).
 
 ## 4. Our role
 
-For data your organisation puts into or creates with the apps, your organisation is the **controller** and {{ company }} is a **processor** acting on your instructions. Atlassian hosts the apps' storage as part of your Atlassian Cloud site. A [data processing agreement](../sc-quality/dpa.md) is available.
+For data your organisation puts into or creates with the apps, your organisation is the **controller** and {{ company }} is a **processor** acting on your instructions. Atlassian hosts the apps' storage as part of your Atlassian Cloud site. Our [data processing agreement](../dpa/index.md) covers all four apps and applies automatically when your organisation uses them.
 
 For support messages and the licensing and contact details Atlassian shares with us (section 9), {{ company }} is the **controller**.
 
@@ -110,7 +111,9 @@ Only to provide the features your users choose to use. We do not sell personal d
 
 ## 8. Your rights
 
-You can ask to access, correct or delete personal data. Because your organisation controls the app data and we cannot open it, most requests are best handled by your site administrator, who can see and remove the data in the apps or uninstall them. You can also contact us. You have the right to complain to your data protection regulator; in the UK that is the Information Commissioner's Office.
+You can ask to access, correct or delete personal data. Because your organisation controls the app data and we cannot open it, most requests are best handled by your site administrator, who can see and remove the data in the apps or uninstall them. You can also contact us. You have the right to complain to your data protection regulator; in the UK that is the Information Commissioner's Office ([ico.org.uk](https://ico.org.uk/make-a-complaint/)).
+
+<!-- TODO ICO: when the real registration number is set in mkdocs.yml, put back the ICO line here (see git commit ad1ec63) -->
 
 ## 9. Information {{ company }} receives directly
 
@@ -120,7 +123,7 @@ You can ask to access, correct or delete personal data. Because your organisatio
 
 ## 10. Our websites
 
-This section covers scsoftwarehq.com, apps.scsoftwarehq.com, games.scsoftwarehq.com and docs.scsoftwarehq.com. An overview of all of {{ company }}'s websites and products is at [scsoftwarehq.com/privacy](https://scsoftwarehq.com/privacy/).
+This section covers scsoftwarehq.com, apps.scsoftwarehq.com, games.scsoftwarehq.com, suite.scsoftwarehq.com and docs.scsoftwarehq.com. An overview of all of {{ company }}'s websites and products is at [scsoftwarehq.com/privacy](https://scsoftwarehq.com/privacy/).
 
 - **Visitor statistics.** We count visits with Cloudflare Web Analytics so we know which pages are read (apps.scsoftwarehq.com also uses GoatCounter, which works the same way). It sets no cookies, does not use your device's local storage, does not fingerprint your browser and does not follow you across sites. For each page view it records the page address, the referring page, the browser and operating system type, the country worked out from your connection, and page loading times. Cloudflare does not keep your IP address for this. We see only totals, never individual visitors. You can block it with any content blocker and the sites work the same.
 - **Videos.** Trailers and demos on our sites play in YouTube's privacy-enhanced player (youtube-nocookie.com), which loads only when you press play. Google then processes the viewing under its own privacy policy.
@@ -135,7 +138,7 @@ See the [security overview](../security/index.md). We hold no security certifica
 
 ## 12. Changes
 
-We will update this policy when the apps change how they handle data, and change the date at the top. For changes to sub-processors we will give notice as set out in the data processing agreement.
+We will update this policy when the apps change how they handle data, and change the date at the top. For changes to sub-processors we will give notice as set out in the [data processing agreement](../dpa/index.md#4-sub-processors) and on the [sub-processors](../subprocessors/index.md) page.
 
 ## 13. Contact
 

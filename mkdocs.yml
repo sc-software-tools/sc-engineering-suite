@@ -49,6 +49,9 @@ extra:
     support_email: support@scsoftwarehq.com
     # Postal address: a placeholder here. The publishing workflow fills it in from a repository secret (hooks/variables.py).
     business_address: BUSINESS_ADDRESS
+    # UK Information Commissioner's Office data protection register.
+    ico_number: ZB847213
+    breach_notice: within 72 hours
     support_hours: Monday to Friday, 9am to 5pm UK time
     support_hours_detail: Monday to Friday, 9am to 5pm UK time (GMT, or BST in summer), excluding public holidays in England and Wales
     first_response: 2 working days
@@ -108,6 +111,8 @@ nav:
       - Getting help: support/index.md
       - Security overview: security/index.md
       - Privacy policy: privacy/index.md
+      - Data processing agreement: dpa/index.md
+      - Sub-processors: subprocessors/index.md
       - Accessibility: accessibility/index.md
       - Roadmap: roadmap/index.md
   - "{{ quality }}":

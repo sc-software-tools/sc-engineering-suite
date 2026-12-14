@@ -31,7 +31,7 @@ jobs:
           BUSINESS_ADDRESS: ${{ secrets.BUSINESS_ADDRESS }}
         run: mkdocs build --strict
       - name: Check that no placeholder is published
-        run: "! grep -rlE 'BUSINESS_ADDRESS|CONTACT_EMAIL' site"
+        run: "! grep -rlE 'BUSINESS_ADDRESS|CONTACT_EMAIL|ZB847213' site"
       - name: Check links and that nothing loads from a third party
         run: python tools/check_links.py site
       - name: Check that pages use the shared names and contacts, and that no TODO note is published
