@@ -5,7 +5,7 @@ description: "Privacy policy for {{ company }}'s apps for Jira Cloud. What each 
 
 # Privacy policy for {{ company }}'s apps for Jira Cloud
 
-**Effective:** 14 December 2026
+**Effective:** 15 December 2026
 
 ## 1. Who we are
 
@@ -117,7 +117,7 @@ You can ask to access, correct or delete personal data. Because your organisatio
 
 ## 9. Information {{ company }} receives directly
 
-- **Support.** When you email us, we receive your name, email address, company and what you send. We use it only to answer you. We delete attachments when the request is closed and keep the email thread for 24 months for follow-up and records. Email is handled by Resend, which receives, stores and sends it on our behalf. To tell us that a message has arrived, the sender's name and address and the subject line also pass through Cloudflare to our Microsoft Outlook account. These companies may process this information outside the UK.
+- **Support.** When you email us, we receive your name, email address, company and what you send. We use it only to answer you. We delete attachments when the request is closed and keep the email thread for 24 months for follow-up and records. Email is handled by Lark Mail, run by Lark Technologies, which receives, stores and sends it on our behalf. It is stored in Japan, which the UK recognises as protecting personal data adequately.
 - **From Atlassian.** For apps sold through the Atlassian Marketplace, Atlassian shares licensing details with us, which can include the customer's organisation and the names and email addresses of its technical and billing contacts. We use them only to manage licences, provide support and meet legal and tax duties.
 - We do not run marketing email lists.
 

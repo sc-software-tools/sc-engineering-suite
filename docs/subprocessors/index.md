@@ -5,7 +5,7 @@ description: "The companies that process data for {{ company }}'s apps for Jira 
 
 # Sub-processors
 
-**Last updated:** 14 December 2026
+**Last updated:** 15 December 2026
 
 This page lists every company that processes personal data for {{ company }}. It is part of the [data processing agreement](../dpa/index.md) and the [privacy policy](../privacy/index.md).
 
@@ -26,12 +26,11 @@ Information {{ company }} receives directly, as the controller: what you send us
 | Service | What it does | Where |
 |---|---|---|
 | Atlassian | Sells the apps through the Atlassian Marketplace, handles billing, and shares licence and contact details with us | Atlassian's data centres, which may be outside the UK |
-| Resend | Receives, stores and sends support email for scsoftwarehq.com addresses | United States |
-| Cloudflare | Runs our domain's address records, passes new-message alerts (sender, address and subject) to our mailbox, and counts website visits without cookies | Cloudflare's global network |
-| Microsoft | Our Outlook mailbox, which receives the new-message alerts | Microsoft's data centres, which may be outside the UK |
+| Lark (Lark Technologies) | Receives, stores and sends email for our scsoftwarehq.com addresses, including support | Japan |
+| Cloudflare | Runs our domain's address records and counts website visits without cookies | Cloudflare's global network |
 | GitHub | Hosts our websites and receives private vulnerability reports | United States |
 
-Where these services process data outside the UK, they do so under their own transfer safeguards, such as the UK International Data Transfer Addendum or the UK Extension to the EU-US Data Privacy Framework.
+Japan, where Lark stores our email, is recognised by the UK as protecting personal data adequately. Where the other services process data outside the UK, they do so under their own transfer safeguards, such as the UK International Data Transfer Addendum or the UK Extension to the EU-US Data Privacy Framework.
 
 ## Changes
 
